@@ -1,0 +1,76 @@
+.section { background:#f7fbfe; color:#152b36; overflow:hidden; }
+.hero { position:relative; isolation:isolate; padding:clamp(48px,6vw,82px) 0; background:radial-gradient(ellipse at 50% 65%,#dceefa80,transparent 65%),linear-gradient(180deg,#f1f8fd,#e9f4fc 65%,#f7fbfe); }
+.bookBackdrop { position:absolute; inset:0; z-index:0; }
+.profile { position:relative; z-index:1; pointer-events:none; display:grid; grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr); align-items:center; gap:clamp(32px,5vw,72px); max-width:1180px; margin:auto; padding:0 clamp(24px,5vw,64px); }
+.portrait { pointer-events:auto; padding:0; border:none; background:transparent; border-radius:0; box-shadow:none; }
+.portrait img { display:block; width:100%; max-height:420px; aspect-ratio:4/4.5; object-fit:contain; object-position:center bottom; border-radius:0; mix-blend-mode:multiply; }
+.header { position:relative; z-index:2; text-align:left; min-width:0; pointer-events:auto; padding:28px; border:1px solid #ffffffa6; border-radius:22px; background:#f0f8fce8; backdrop-filter:blur(10px); box-shadow:0 12px 35px #355a740d; }
+.eyebrow { margin:0 0 16px; color:#60859d; font-size:12px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; line-height:1.6; }
+.header h2 { margin:0; color:#243e50; font:400 clamp(40px,4.8vw,64px)/1.06 Georgia,serif; letter-spacing:-.05em; }
+.header h2 em { font-weight:400; }
+.headerNote { margin:22px 0 0; color:#647e90; font-size:16px; line-height:1.65; }
+.details { width:100%; max-width:none; margin:0; padding:40px clamp(16px,2vw,32px) 64px; }
+.introduction { display:grid; gap:12px; max-width:760px; margin:24px auto 0; text-align:center; }
+.introduction p { margin:0; font-size:15px; line-height:1.85; color:#536d77; }
+.story { display:grid; grid-template-columns:1fr 1.4fr; gap:64px; padding-top:32px; border-top:1px solid #20495520; }
+.storyHeading .eyebrow { color:#398294; }
+.storyHeading h3 { margin:0; font:400 clamp(28px,3vw,38px)/1.2 Georgia,serif; letter-spacing:-.03em; }
+.storyHeading em { color:#398294; }
+.accordions details { padding:0 16px; border-bottom:1px solid #20495522; border-radius:8px; }
+.accordions details[open] { background:#e9f4f4; }
+.accordions summary { list-style:none; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 0; cursor:pointer; font-size:15px; font-weight:500; color:#234651; }
+.accordions summary::-webkit-details-marker { display:none; }
+.accordions summary:focus-visible { outline:2px solid #25899a; outline-offset:4px; }
+.accordions p { margin:0; padding:0 28px 20px 0; color:#536d77; font-size:14px; line-height:1.8; }
+.plus { position:relative; width:24px; height:24px; flex-shrink:0; border:1px solid #83b5c1; border-radius:50%; }
+.plus::before,.plus::after { content:""; position:absolute; top:10px; left:6px; width:10px; height:1px; background:currentColor; }
+.plus::after { transform:rotate(90deg); }
+.accordions details[open] .plus::after { transform:none; }
+@media(prefers-reduced-motion:no-preference) {
+.section[data-entered="true"] .header { animation:settle 1s both; }
+}
+@keyframes settle { from { opacity:0; translate:0 -12px; } to { opacity:1; translate:0 0; } }
+@media(max-width:760px) {
+.profile { grid-template-columns:1fr; gap:28px; } .portrait { width:min(100%,340px); } .header h2 { margin:0; font-size:46px; }
+.headerNote { font-size:14px; } .eyebrow { font-size:11px; }
+.story { grid-template-columns:1fr; gap:24px; } .details { padding-top:24px; }
+}
+.hero {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.profile {
+  z-index: 3 !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+  text-align: center;
+}
+
+.header {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.portrait {
+  width: min(320px, 70vw);
+  margin: 0 auto;
+}
+
+/* reel was a background layer; now it sits below the image in normal flow */
+.bookBackdrop {
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  width: 100%;
+  min-height: 320px;
+  overflow: hidden;
+  margin-top: -340px;
+  z-index: 1;
+}

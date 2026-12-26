@@ -1,0 +1,32 @@
+.collection { position:absolute; top:50%; left:0; right:0; transform:translateY(-50%); z-index:0; }
+.toolbar { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.viewport { overflow:hidden; padding:18px 0 40px; opacity:.55; }
+.track { position:relative; display:flex; width:max-content; will-change:transform; transform:translate3d(0,0,0); }
+.group { position:relative; display:flex; align-items:center; height:330px; gap:36px; padding-right:36px; }
+.book { appearance:none; position:relative; flex:0 0 164px; width:164px; height:var(--book-height,234px); padding:0; border:0; border-radius:3px 9px 9px 3px; cursor:pointer; color:#fff6e6; background:var(--cover); text-align:left; transform:perspective(700px) rotateY(-12deg); box-shadow:8px 12px 16px #213c4e26,3px 0 0 #e6e2d7,5px 0 0 #c4c1b8; transition:transform .25s,box-shadow .25s; }
+.book:hover,.book:focus-visible { transform:perspective(700px) rotateY(0); box-shadow:7px 20px 26px #213c4e35,3px 0 0 #e6e2d7; }
+.book:focus-visible,.close:focus-visible { outline:3px solid #3785af; outline-offset:5px; }
+.cover { display:flex; flex-direction:column; position:relative; height:100%; padding:21px 18px 16px 23px; border:1px solid #ffffff35; border-radius:inherit; overflow:hidden; background:linear-gradient(90deg,#0003,transparent 7%,#ffffff15 10%,transparent 14%); }
+.edition { font-size:8px; text-transform:uppercase; letter-spacing:.17em; opacity:.8; }
+.cover strong { margin-top:18px; font:400 23px/1.1 Georgia,serif; letter-spacing:-.035em; }
+.theme { margin-top:auto; font-size:9px; letter-spacing:.04em; padding-top:10px; }
+.number { position:absolute; bottom:12px; right:10px; font-size:8px; opacity:.5; }
+.art { display:flex; align-items:center; justify-content:center; position:absolute; bottom:43px; left:24px; right:20px; height:48px; opacity:.45; }
+.art i { display:block; width:37px; height:37px; border:1px solid #f7e5c1; border-radius:50%; margin-left:-12px; }
+.art i:first-child { margin-left:0; }
+.modal { position:fixed; inset:0; margin:auto; padding:0; width:min(820px,calc(100vw - 32px)); max-height:85dvh; overflow:auto; border:1px solid #dce8ed; border-radius:22px; background:#f9fcfd; color:#243e50; box-shadow:0 30px 100px #001b3459; }
+.modal::backdrop { background:#071b30a6; backdrop-filter:blur(7px); }
+.modalInner { position:relative; display:grid; grid-template-columns:210px 1fr; gap:34px; padding:46px 34px 34px; }
+.close { position:absolute; top:10px; right:12px; width:34px; height:34px; border:0; border-radius:50%; background:#e8f0f4; color:#35576a; font-size:25px; cursor:pointer; }
+.modalCover { align-self:start; min-height:285px; padding:26px 22px; display:flex; flex-direction:column; gap:26px; background:linear-gradient(90deg,#0003,transparent 12%),var(--cover); color:#fff5e4; border-radius:3px 9px 9px 3px; box-shadow:5px 8px 0 #dddace,9px 16px 24px #213c4e26; }
+.modalCover span { text-transform:uppercase; letter-spacing:.15em; font-size:10px; }
+.modalCover strong { font:400 34px/1.08 Georgia,serif; }
+.modalCover small { margin-top:auto; font-size:12px; }
+.label { color:#618397; font-size:11px; letter-spacing:.09em; text-transform:uppercase; }
+.content h3 { font:400 32px/1.15 Georgia,serif; margin:0 0 18px; }
+.content p { font-size:15px; line-height:1.75; }
+.content h4 { margin:24px 0 12px; font-size:16px; }
+.content blockquote { margin:0; padding:0 0 0 18px; border-left:2px solid #a6c6d7; font:400 18px/1.65 Georgia,serif; color:#47697c; }
+.content .note { margin-top:22px; color:#6a8290; font-size:12px; }
+@media(max-width:760px) { .collection { top:50%; } .toolbar { font-size:10px; gap:8px; } .group { height:278px; gap:25px; padding-right:25px; } .book { flex-basis:140px; width:140px; height:var(--book-height,202px); } .cover { padding:18px 14px 14px 18px; } .cover strong { font-size:20px; } .art { height:32px; bottom:36px; } .art i { width:28px; height:28px; } .modalInner { grid-template-columns:1fr; padding:48px 24px 28px; gap:28px; } .modalCover { width:170px; min-height:220px; margin:auto; padding:20px; } .modalCover strong { font-size:28px; } }
+@media(prefers-reduced-motion:reduce) { .track { animation:none; } .viewport { overflow-x:auto; } .group:nth-child(2) { display:none; } .book { transition:none; } }

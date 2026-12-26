@@ -43,44 +43,23 @@ async function getStoryVideo() {
 
 const videoCss = `
 .vu-video {
-  --v-accent: #674d80;
-  --v-peach: #ded6e6;
-  --v-line: rgba(103, 77, 128, 0.22);
-  --v-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  padding: 72px 20px 96px;
-  color: #1a1a1a;
-  background: linear-gradient(180deg, #f7f5f9 0%, #ede9f2 100%);
+  padding: 56px 20px 72px;
+  background: #eff1f6;
 }
 .vu-video__inner {
-  max-width: 1200px;
+  max-width: 1168px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 64px;
-  align-items: center;
 }
-.vu-video__content { max-width: 460px; }
-
 .vu-video__frame {
-  position: relative;
-  padding: 8px;
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid var(--v-line);
-  box-shadow: 0 22px 44px -28px rgba(103, 77, 128, 0.6);
-  transition: transform 0.4s var(--v-ease), box-shadow 0.4s var(--v-ease);
-}
-.vu-video__frame:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 28px 50px -26px rgba(103, 77, 128, 0.7);
+  border-radius: 28px;
+  overflow: hidden;
+  background: #0e1116;
+  box-shadow: 0 40px 70px -35px rgba(20, 30, 50, 0.45);
 }
 .vu-video__ratio {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 14px;
-  overflow: hidden;
-  background: #e6dfec;
 }
 .vu-video__ratio iframe {
   position: absolute;
@@ -89,163 +68,76 @@ const videoCss = `
   height: 100%;
   border: 0;
 }
-
-.vu-video__demo {
+.vu-video__sr {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.7), transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(103, 77, 128, 0.25), transparent 50%),
-    linear-gradient(135deg, #e8e2ee 0%, #d3c9de 100%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
-.vu-video__demo::before,
-.vu-video__demo::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  border: 1px solid rgba(103, 77, 128, 0.25);
+.vu-video__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
 }
-.vu-video__demo::before { width: 55%; aspect-ratio: 1; }
-.vu-video__demo::after  { width: 80%; aspect-ratio: 1; opacity: 0.6; }
-
-.vu-video__play {
-  position: relative;
-  z-index: 1;
-  width: 72px;
-  height: 72px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.45), 0 14px 26px -10px rgba(103, 77, 128, 0.7);
-  transition: transform 0.35s var(--v-ease), box-shadow 0.35s var(--v-ease);
-}
-.vu-video__play::before {
-  content: "";
-  margin-left: 5px;
-  border-style: solid;
-  border-width: 11px 0 11px 18px;
-  border-color: transparent transparent transparent var(--v-accent);
-}
-.vu-video__frame:hover .vu-video__play {
-  transform: scale(1.1);
-  box-shadow: 0 0 0 16px rgba(255, 255, 255, 0.4), 0 18px 30px -10px rgba(103, 77, 128, 0.8);
-}
-
-.vu-video__chip {
-  position: absolute;
-  z-index: 1;
-  padding: 5px 11px;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: #1a1a1a;
-  background: rgba(255, 255, 255, 0.88);
-  border-radius: 999px;
-}
-.vu-video__chip--tl { top: 12px; left: 12px; }
-.vu-video__chip--br { bottom: 12px; right: 12px; }
-
-.vu-video__demo-note {
-  position: absolute;
-  z-index: 1;
-  bottom: 12px;
-  left: 12px;
-  font-size: 0.72rem;
-  color: #352c3e;
-}
-
-.vu-video__kicker {
-  display: inline-block;
-  padding: 4px 12px;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #1a1a1a;
-  background: var(--v-peach);
-  border-radius: 999px;
-}
-.vu-video__title {
-  margin: 14px 0 10px;
-  font-size: 1.7rem;
-  line-height: 1.2;
-  font-weight: 700;
-  color: #111;
-}
-.vu-video__text {
-  margin: 0 0 16px;
-  font-size: 0.92rem;
-  line-height: 1.7;
-  color: #3b3b3b;
-}
-.vu-video__points {
-  list-style: none;
-  margin: 0 0 22px;
-  padding: 0;
-  display: grid;
-  gap: 8px;
-}
-.vu-video__points li {
-  position: relative;
-  padding-left: 22px;
-  font-size: 0.88rem;
-  color: #2b2b2b;
-  transition: transform 0.3s var(--v-ease);
-}
-.vu-video__points li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.45em;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--v-peach);
-  border: 2px solid var(--v-accent);
-}
-.vu-video__points li:hover { transform: translateX(4px); }
-
-.vu-video__actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .vu-video__btn {
   display: inline-flex;
   align-items: center;
-  padding: 9px 18px;
-  font-size: 0.82rem;
+  padding: 10px 22px;
+  font-size: 0.85rem;
   font-weight: 600;
   color: #111;
   text-decoration: none;
-  border-radius: 10px;
-  transition: transform 0.3s var(--v-ease), box-shadow 0.3s var(--v-ease), background 0.3s;
-}
-.vu-video__btn--solid { background: #d3c9de; border: 1px solid rgba(103, 77, 128, 0.35); }
-.vu-video__btn--solid:hover {
-  transform: translateY(-2px);
-  background: #cdbdde;
-  box-shadow: 0 10px 18px -12px rgba(103, 77, 128, 0.8);
-}
-.vu-video__btn--outline { background: rgba(255, 255, 255, 0.6); border: 1px solid var(--v-line); }
-.vu-video__btn--outline:hover {
-  transform: translateY(-2px);
   background: #fff;
-  border-color: var(--v-accent);
+  border: 1px solid rgba(20, 30, 50, 0.12);
+  border-radius: 999px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-
-@media (max-width: 900px) {
-  .vu-video { padding: 52px 20px 64px; }
-  .vu-video__inner { grid-template-columns: 1fr; gap: 32px; }
-  .vu-video__content { max-width: none; }
+.vu-video__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 18px -12px rgba(20, 30, 50, 0.5);
 }
-@media (max-width: 480px) {
-  .vu-video__title { font-size: 1.4rem; }
-  .vu-video__play { width: 58px; height: 58px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .vu-video * { transition: none !important; }
+@media (max-width: 600px) {
+  .vu-video { padding: 32px 14px 48px; }
+  .vu-video__frame { border-radius: 20px; }
 }
 `;
+
+/* ---------- POSTER (inside the iframe, click loads the video) ---------- */
+const esc = (s = "") =>
+  String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+function posterDoc({ id, title, label }) {
+  const tag = id ? "a" : "div";
+  const href = id
+    ? ` href="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1"`
+    : "";
+  const img = id
+    ? `<img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'">`
+    : `<img src="/IMG2.jpg" alt="">`;
+
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.p{position:relative;display:block;height:100%;color:#fff;text-decoration:none;background:linear-gradient(135deg,#2f3a48,#0e1116)}
+.p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.p::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,12,16,.85),rgba(5,12,16,.15) 55%,transparent)}
+.row{position:absolute;z-index:1;left:4%;bottom:7%;display:flex;align-items:center;gap:20px}
+.btn{width:86px;height:60px;border-radius:18px;background:#f00;display:grid;place-items:center;flex-shrink:0;transition:transform .3s}
+.btn::before{content:"";margin-left:3px;border-style:solid;border-width:13px 0 13px 22px;border-color:transparent transparent transparent #fff}
+.p:hover .btn{transform:scale(1.08)}
+h3{font-size:clamp(20px,3.4vw,38px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.meta{display:flex;align-items:center;gap:8px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:7px;font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#e6ecef}
+.chip::before{content:"";width:5px;height:5px;border-radius:50%;background:#3dba68}
+@media(max-width:600px){.btn{width:56px;height:40px;border-radius:12px}.btn::before{margin-left:2px;border-width:9px 0 9px 15px}.row{gap:12px}.chip{font-size:9px}}
+</style></head><body><${tag} class="p"${href}>${img}<div class="row"><span class="btn"></span><div><h3>${esc(title)}</h3><div class="meta"><span class="chip">${esc(label)}</span></div></div></div></${tag}></body></html>`;
+}
 
 /* ---------- COMPONENT ---------- */
 export default async function StoryVideoSection() {
@@ -256,13 +148,10 @@ export default async function StoryVideoSection() {
     channelUrl: api?.channel_url || defaults.channelUrl,
     kicker: api?.kicker || defaults.kicker,
     title: api?.title || defaults.title,
-    text: api?.text || defaults.text,
-    points: api?.points?.length ? api.points : api ? [] : defaults.points,
   };
 
   const videoId = getYouTubeId(story.youtubeUrl);
 
-  // Channel URL thakle oikhane (new tab), na thakle site er /videos page e
   const hasChannel = Boolean(story.channelUrl);
   const moreHref = hasChannel ? story.channelUrl : "/videos";
 
@@ -270,60 +159,37 @@ export default async function StoryVideoSection() {
     <section className="vu-video" aria-labelledby="video-title">
       <style dangerouslySetInnerHTML={{ __html: videoCss }} />
       <div className="vu-video__inner">
+        <h2 id="video-title" className="vu-video__sr">
+          {story.title}
+        </h2>
+
         <div className="vu-video__frame">
           <div className="vu-video__ratio">
-            {videoId ? (
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0&modestbranding=1`}
-                title={story.title}
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
-            ) : (
-              <div
-                className="vu-video__demo"
-                role="img"
-                aria-label="Video placeholder"
-              >
-                <span className="vu-video__chip vu-video__chip--tl">
-                  {story.kicker}
-                </span>
-                <span className="vu-video__play" />
-                <span className="vu-video__chip vu-video__chip--br">03:24</span>
-                <span className="vu-video__demo-note">
-                  Demo preview. Your YouTube video will appear here.
-                </span>
-              </div>
-            )}
+            <iframe
+              title={story.title}
+              loading="lazy"
+              srcDoc={posterDoc({
+                id: videoId,
+                title: story.title,
+                label: story.kicker,
+              })}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
           </div>
         </div>
 
-        <div className="vu-video__content">
-          <span className="vu-video__kicker">{story.kicker}</span>
-          <h2 id="video-title" className="vu-video__title">
-            {story.title}
-          </h2>
-          {story.text && <p className="vu-video__text">{story.text}</p>}
-          {story.points.length > 0 && (
-            <ul className="vu-video__points">
-              {story.points.map((p, i) => (
-                <li key={i}>{p}</li>
-              ))}
-            </ul>
-          )}
-          <div className="vu-video__actions">
-            <a
-              href={moreHref}
-              className="vu-video__btn vu-video__btn--solid"
-              {...(hasChannel
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-            >
-              Watch More Videos
-            </a>
-          </div>
+        <div className="vu-video__actions">
+          <a
+            href={moreHref}
+            className="vu-video__btn"
+            {...(hasChannel
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
+          >
+            Watch More Videos
+          </a>
         </div>
       </div>
     </section>

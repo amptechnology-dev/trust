@@ -45,9 +45,13 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
   const pathname = usePathname() || "/";
   const isHome = pathname === "/";
   const [activeId, setActiveId] = useState("home");
+  const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  /* ---------- Dynamic contact (footer-er moto) ---------- */
+  /* ---------- Dynamic contact ---------- */
   const name = data?.name || "TRUST WEBSITE";
+  const logoSrc = data?.logo || bg;
   const address = data?.address || DEMO.address;
 
   const phones = toList(
@@ -84,10 +88,40 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
     return `${process.env.NEXT_PUBLIC_BACKPUBLIC}/${cleaned.replace(/^public\//, "").replace(/^\/+/, "")}`;
   };
 
-  /* ---------- Scroll spy: kon section screen-e ache ---------- */
+  const socials = [
+    {
+      key: "facebook",
+      icon: "fab fa-facebook-f",
+      href: links?.facebook || fallbackSocials.facebook,
+    },
+    {
+      key: "youtube",
+      icon: "fab fa-youtube",
+      href: links?.youtube || fallbackSocials.youtube,
+    },
+    {
+      key: "instagram",
+      icon: "fab fa-instagram",
+      href: links?.instagram || fallbackSocials.instagram,
+    },
+  ];
+
+  /* ---------- Scroll state + progress line ---------- */
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrolled(y > 24);
+      setProgress(max > 0 ? Math.min(100, (y / max) * 100) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  /* ---------- Scroll spy ---------- */
   useEffect(() => {
     if (!isHome) return;
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -96,95 +130,111 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
       },
       { rootMargin: "-35% 0px -60% 0px", threshold: 0 },
     );
-
     SECTION_IDS.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
-
     return () => observer.disconnect();
   }, [isHome]);
 
+  /* close mobile menu on route change / Esc */
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const isActive = (id) => isHome && activeId === id;
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="header-root">
-      <div className="header-root__backdrop" aria-hidden="true" />
+    <header
+      className={`header-root${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-open" : ""}`}
+    >
       <div className="header-inner">
-        {/* ---------- TOP BAR ---------- */}
-        <div className="header-inner__top">
-          <div className="header-top-left">
-            <span className="header-kicker">{name}</span>
-            <span className="ht-item ht-address" title={address}>
+        {/* ---------- INFO STRIP (collapses on scroll) ---------- */}
+        <div className="hd-strip">
+          <div className="hd-strip__in">
+            <span className="hd-pill">
+              <b /> {name}
+            </span>
+            <span className="hd-info hd-address" title={address}>
               <i className="fas fa-map-marker-alt"></i>
               {address}
             </span>
-            <a href={`mailto:${mailList[0]}`} className="ht-item">
+            <a href={`mailto:${mailList[0]}`} className="hd-info">
               <i className="far fa-envelope"></i>
               {mailList[0]}
             </a>
-            <span className="ht-phones">
-              {phoneList.map((p) => (
-                <a
-                  key={p}
-                  href={`tel:${p.replace(/[^\d+]/g, "")}`}
-                  className="ht-item"
-                >
-                  <i className="fa fa-phone"></i>
-                  {p}
-                </a>
-              ))}
-            </span>
+            {phoneList.map((p) => (
+              <a
+                key={p}
+                href={`tel:${p.replace(/[^\d+]/g, "")}`}
+                className="hd-info hd-phone"
+              >
+                <i className="fa fa-phone"></i>
+                {p}
+              </a>
+            ))}
           </div>
         </div>
 
-        {/* ---------- MAIN ROW ---------- */}
-        <div className="header-brand-strip">
-          <div className="header-brand">
-            <div className="header-brand__mark">
-              {bg ? (
-                <img src={resolveAssetSrc(bg)} alt="" aria-hidden="true" />
-              ) : (
-                <span>GP</span>
-              )}
-            </div>
-            <div className="header-brand__copy">
-              <span>Official Information Center</span>
-              <h1>{name}</h1>
-            </div>
-          </div>
+        {/* ---------- FLOATING GLASS BAR ---------- */}
+        <div className="hd-bar">
+          <Link href="/#home" className="hd-brand" onClick={closeMenu}>
+            <span className="hd-brand__mark">
+              <i className="hd-brand__ring" />
+              <span className="hd-brand__logo">
+                {logoSrc ? (
+                  <img
+                    src={resolveAssetSrc(logoSrc)}
+                    alt=""
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <span>GP</span>
+                )}
+              </span>
+              <i className="hd-brand__beat" />
+            </span>
+            <span className="hd-brand__copy">
+              <strong>{name}</strong>
+              <small>With love, from our community</small>
+            </span>
+          </Link>
 
-          <nav className="header-nav" aria-label="Main navigation">
+          <nav className="hd-nav" aria-label="Main navigation">
             {navLinks.map(({ label, id }) => (
               <Link
                 key={id}
                 href={`/#${id}`}
-                className={`header-nav__link${isActive(id) ? " is-active" : ""}`}
+                className={`hd-link${isActive(id) ? " is-active" : ""}`}
               >
-                {label}
+                <span>{label}</span>
               </Link>
             ))}
 
-            {/* Contact: click korle contact section-e scroll, hover korle dynamic dropdown */}
-            <div className="header-nav__gallery">
+            <div className="hd-drop">
               <Link
                 href={`/#${CONTACT_ID}`}
-                className={`header-nav__link${isActive(CONTACT_ID) ? " is-active" : ""}`}
+                className={`hd-link${isActive(CONTACT_ID) ? " is-active" : ""}`}
               >
-                Contact <i className="fa fa-angle-down"></i>
+                <span>
+                  Contact <i className="fa fa-angle-down"></i>
+                </span>
               </Link>
-              <div className="header-nav__menu header-nav__menu--wide">
-                <div className="header-nav__card">
+              <div className="hd-drop__menu">
+                <div className="hd-drop__card">
                   {mailList.map((email) => (
                     <a
                       key={email}
                       href={`mailto:${email}`}
-                      className="header-nav__item"
+                      className="hd-drop__item"
                     >
-                      <i
-                        className="far fa-envelope"
-                        style={{ color: "#8262a1", marginRight: 8 }}
-                      ></i>
+                      <i className="far fa-envelope"></i>
                       {email}
                     </a>
                   ))}
@@ -192,12 +242,9 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
                     <a
                       key={p}
                       href={`tel:${p.replace(/[^\d+]/g, "")}`}
-                      className="header-nav__item"
+                      className="hd-drop__item"
                     >
-                      <i
-                        className="fa fa-phone"
-                        style={{ color: "#8262a1", marginRight: 8 }}
-                      ></i>
+                      <i className="fa fa-phone"></i>
                       {p}
                     </a>
                   ))}
@@ -206,63 +253,98 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
             </div>
           </nav>
 
-          <div className="header-right">
-            <div className="header-translate">
+          <div className="hd-right">
+            <div className="hd-translate">
               <GoogleTranslate />
             </div>
+
+            <div className="hd-socials">
+              {socials.map((s) => (
+                <a
+                  key={s.key}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label={s.key}
+                >
+                  <i className={s.icon}></i>
+                </a>
+              ))}
+            </div>
+
             {waLink && (
               <a
                 href={waLink}
-                className="ht-wa"
+                className="hd-wa"
                 target="_blank"
                 rel="noreferrer noopener"
               >
                 <i className="fab fa-whatsapp"></i>
-                WhatsApp Enquiry
+                <span>Enquire</span>
               </a>
             )}
-            <div className="ht-socials">
-              <a
-                href={links?.facebook || fallbackSocials.facebook}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label="Facebook"
-              >
-                <i className="fab fa-facebook-f"></i>
-              </a>
-              <a
-                href={links?.youtube || fallbackSocials.youtube}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label="YouTube"
-              >
-                <i className="fab fa-youtube"></i>
-              </a>
-              <a
-                href={links?.instagram || fallbackSocials.instagram}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label="Instagram"
-              >
-                <i className="fab fa-instagram"></i>
-              </a>
-            </div>
+
+            <button
+              type="button"
+              className="hd-burger"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-label="Toggle menu"
+              aria-expanded={menuOpen}
+            >
+              <i />
+              <i />
+              <i />
+            </button>
           </div>
 
-          <div className="header-metrics">
-            <div className="header-metric">
-              <span>Support</span>
-              <strong>{phoneList[0]}</strong>
-            </div>
-            <div className="header-metric">
-              <span>Access</span>
-              <strong>Services, notices, media</strong>
+          <span className="hd-progress" style={{ width: `${progress}%` }} />
+        </div>
+
+        {/* ---------- MOBILE PANEL ---------- */}
+        <div className="hd-panel" aria-hidden={!menuOpen}>
+          <div className="hd-panel__in">
+            {[...navLinks, { label: "Contact", id: CONTACT_ID }].map(
+              ({ label, id }, i) => (
+                <Link
+                  key={id}
+                  href={`/#${id}`}
+                  onClick={closeMenu}
+                  className={`hd-panel__link${isActive(id) ? " is-active" : ""}`}
+                  style={{ "--i": i }}
+                >
+                  {label}
+                  <em>→</em>
+                </Link>
+              ),
+            )}
+            <div className="hd-panel__foot">
+              {socials.map((s) => (
+                <a
+                  key={s.key}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label={s.key}
+                >
+                  <i className={s.icon}></i>
+                </a>
+              ))}
+              {waLink && (
+                <a
+                  href={waLink}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="hd-panel__wa"
+                >
+                  <i className="fab fa-whatsapp"></i> WhatsApp us
+                </a>
+              )}
             </div>
           </div>
         </div>
       </div>
 
-      {waLink && (
+      {/* {waLink && (
         <a
           href={waLink}
           className="whatsapp-float"
@@ -273,384 +355,553 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           <i className="fab fa-whatsapp"></i>
           <span>Chat on WhatsApp</span>
         </a>
-      )}
+      )} */}
 
-      <style jsx>{`
+            <style jsx>{`
         .header-root {
-          --vu-cream: #efecf1;
-          --vu-purple: #cdbdde;
-          --vu-purple-soft: #eee9f2;
-          --vu-ink: #1d1d1b;
-          --vu-muted: #6f6f67;
+          --forest: #1f4d3f;
+          --moss: #2f6b58;
+          --sage: #8fb2a1;
+          --mist: #e8f0ec;
+          --ivory: #f8f9f6;
+          --text: #2c3f38;
+          --muted: #6b7f76;
+          --line: rgba(31, 77, 63, 0.12);
 
           position: sticky;
           top: 0;
           z-index: 40;
-          overflow: visible;
-          background: var(--vu-cream);
+          background: var(--ivory);
           font-family: "Inter", sans-serif;
+          transition: background 0.4s ease;
         }
-
-        .header-root__backdrop {
-          position: absolute;
-          inset: 0;
-          background: radial-gradient(
-            circle at 100% 0%,
-            rgba(130, 98, 161, 0.16),
-            transparent 38%
+        .header-root.is-scrolled {
+          background: linear-gradient(
+            180deg,
+            rgba(248, 249, 246, 0.94),
+            rgba(248, 249, 246, 0)
           );
-          pointer-events: none;
         }
-
         .header-inner {
           position: relative;
-          z-index: 1;
-          width: min(1240px, calc(100% - 32px));
+          width: min(1320px, calc(100% - 28px));
           margin: 0 auto;
-          padding: 6px 0 8px;
+          padding: 8px 0 6px;
         }
 
-        .header-inner__top {
+        /* ---------- INFO STRIP ---------- */
+        .hd-strip {
+          display: grid;
+          grid-template-rows: 1fr;
+          transition: grid-template-rows 0.45s ease, opacity 0.3s ease;
+        }
+        .is-scrolled .hd-strip {
+          grid-template-rows: 0fr;
+          opacity: 0;
+        }
+        .hd-strip__in {
+          overflow: hidden;
+          min-height: 0;
           display: flex;
           align-items: center;
-          justify-content: space-between;
-          gap: 10px;
           flex-wrap: wrap;
-          padding-bottom: 6px;
-          border-bottom: 1px solid rgba(29, 29, 27, 0.12);
+          gap: 6px 20px;
+          padding: 0 10px 8px;
         }
-
-        .header-top-left {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          flex-wrap: wrap;
-        }
-
-        .header-kicker {
+        .hd-pill {
           display: inline-flex;
           align-items: center;
+          gap: 8px;
           padding: 4px 12px;
           border-radius: 999px;
-          background: #7043a6;
-          color: #fff;
-          font-size: 0.58rem;
-          font-weight: 700;
-          letter-spacing: 0.1em;
+          color: var(--forest);
+          font-size: 0.6rem;
+          font-weight: 600;
+          letter-spacing: 0.16em;
           text-transform: uppercase;
+          background: var(--mist);
+          border: 1px solid var(--line);
         }
-
-        /* top row contact */
-        .ht-item {
+        .hd-pill b {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: var(--moss);
+          animation: beat 2.4s ease-in-out infinite;
+        }
+        .hd-info {
           display: inline-flex;
           align-items: center;
-          gap: 6px;
-          color: var(--vu-ink);
+          gap: 7px;
+          color: var(--muted);
           font-size: 0.72rem;
-          font-weight: 600;
+          font-weight: 500;
           text-decoration: none;
           white-space: nowrap;
-          transition: color 0.2s ease;
+          transition: color 0.2s;
         }
-        .ht-item i {
-          color: #62477b;
+        .hd-info i {
+          color: var(--sage);
         }
-        a.ht-item:hover {
-          color: #62477b;
+        a.hd-info:hover {
+          color: var(--forest);
         }
-        .ht-address {
-          max-width: 260px;
+        .hd-address {
+          max-width: 300px;
           overflow: hidden;
           text-overflow: ellipsis;
         }
-        .ht-phones {
-          display: inline-flex;
-          align-items: center;
-          flex-wrap: wrap;
-          gap: 4px 14px;
-        }
 
-        /* ---------- Main row ---------- */
-        .header-brand-strip {
+        /* ---------- BAR ---------- */
+        .hd-bar {
+          position: relative;
           display: grid;
           grid-template-columns: auto minmax(0, 1fr) auto;
           align-items: center;
           gap: 14px;
-          padding-top: 8px;
+          padding: 9px 14px 9px 12px;
+          border-radius: 999px;
+          background: rgba(255, 255, 255, 0.9);
+          border: 1px solid var(--line);
+          backdrop-filter: blur(16px) saturate(130%);
+          -webkit-backdrop-filter: blur(16px) saturate(130%);
+          box-shadow: 0 10px 34px rgba(31, 77, 63, 0.07);
+          overflow: visible;
+          transition: box-shadow 0.4s, background 0.4s;
+        }
+        .is-scrolled .hd-bar {
+          background: rgba(255, 255, 255, 0.96);
+          box-shadow: 0 14px 40px rgba(31, 77, 63, 0.11);
+        }
+        .hd-progress {
+          position: absolute;
+          left: 32px;
+          bottom: -1px;
+          height: 1.5px;
+          max-width: calc(100% - 64px);
+          border-radius: 2px;
+          background: linear-gradient(90deg, var(--sage), var(--forest));
+          transition: width 0.15s linear;
         }
 
-        .header-brand {
+        /* ---------- BRAND ---------- */
+        .header-root :global(.hd-brand) {
           display: flex;
           align-items: center;
-          gap: 10px;
-          min-width: 0;
+          gap: 12px;
+          min-width: max-content;
+          text-decoration: none;
         }
-
-        .header-brand__mark {
+        .hd-brand__mark {
+          position: relative;
           flex: 0 0 auto;
-          width: 40px;
-          height: 40px;
-          border-radius: 14px;
-          overflow: hidden;
-          background: #7043a6;
+          width: 44px;
+          height: 44px;
           display: grid;
           place-items: center;
         }
-        .header-brand__mark img {
+        .hd-brand__ring {
+          position: absolute;
+          inset: 0;
+          border-radius: 50%;
+          background: linear-gradient(135deg, var(--forest), var(--sage));
+        }
+        .hd-brand__logo {
+          position: relative;
+          width: 39px;
+          height: 39px;
+          border-radius: 50%;
+          overflow: hidden;
+          display: grid;
+          place-items: center;
+          background: #fff;
+        }
+        .hd-brand__logo img {
           width: 100%;
           height: 100%;
           object-fit: cover;
         }
-        .header-brand__mark span {
-          color: #fff;
-          font-family: "Anton", sans-serif;
-          font-size: 0.85rem;
-          letter-spacing: 0.06em;
-        }
-
-        .header-brand__copy span {
-          display: block;
-          color: #62477b;
-          font-size: 0.52rem;
+        .hd-brand__logo span {
+          color: var(--forest);
           font-weight: 700;
-          letter-spacing: 0.12em;
-          line-height: 1.2;
-          text-transform: uppercase;
-        }
-        .header-brand__copy h1 {
-          margin: 0;
-          color: var(--vu-ink);
-          font-family: "Anton", "Impact", sans-serif;
-          font-size: 1.3rem;
-          line-height: 1.05;
-          font-weight: 400;
-          letter-spacing: 0.01em;
-          text-transform: uppercase;
-          white-space: nowrap;
-        }
-
-        /* ---------- Nav ---------- */
-        .header-nav {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex-wrap: nowrap;
-          gap: 0;
-        }
-
-        .header-root :global(.header-nav__link) {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          padding: 7px 12px;
-          border: none;
-          border-radius: 999px;
-          background: transparent;
-          color: var(--vu-ink);
-          font-family: "Inter", sans-serif;
-          font-size: 0.68rem;
-          font-weight: 600;
+          font-size: 0.8rem;
           letter-spacing: 0.06em;
-          text-transform: uppercase;
-          text-decoration: none;
-          white-space: nowrap;
-          cursor: pointer;
-          transition: all 0.2s ease;
         }
-        .header-root :global(.header-nav__link:hover) {
-          background: var(--vu-purple-soft);
-          color: #62477b;
-        }
-        .header-root :global(.header-nav__link.is-active) {
-          background: #7043a6;
-          color: #fff;
-        }
-
-        .header-nav__gallery {
-          position: relative;
-        }
-
-        .header-nav__menu {
+        .hd-brand__beat {
           position: absolute;
-          top: 100%;
-          left: 0;
-          padding-top: 8px;
-          min-width: 190px;
-          opacity: 0;
-          visibility: hidden;
-          transform: translateY(6px);
-          transition: all 0.2s ease;
-          z-index: 60;
-        }
-        .header-nav__menu--wide {
-          min-width: 290px;
-        }
-        .header-nav__gallery:hover .header-nav__menu,
-        .header-nav__gallery:focus-within .header-nav__menu {
-          opacity: 1;
-          visibility: visible;
-          transform: translateY(0);
-        }
-
-        .header-nav__card {
-          background: #fff;
-          border-radius: 24px;
-          padding: 8px;
-          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
-        }
-
-        .header-root :global(.header-nav__item) {
-          display: block;
-          padding: 10px 16px;
-          border-radius: 16px;
-          color: var(--vu-ink);
-          font-size: 0.82rem;
-          font-weight: 600;
-          text-decoration: none;
-          white-space: nowrap;
-          transition: all 0.2s ease;
-        }
-        .header-root :global(.header-nav__item:hover) {
-          background: var(--vu-cream);
-          color: #62477b;
-        }
-
-        /* ---------- Right side ---------- */
-        .header-right {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          flex-wrap: nowrap;
-        }
-
-        .header-translate {
-          padding: 0 8px;
-          border-radius: 999px;
-          background: #fff;
-          border: 1.5px solid transparent;
-          transition: border-color 0.2s ease;
-        }
-        .header-translate:hover {
-          border-color: var(--vu-ink);
-        }
-
-        .ht-wa {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-          padding: 5px 14px;
-          border-radius: 999px;
-          background: #25d366;
-          color: #fff;
-          font-size: 0.64rem;
-          font-weight: 700;
-          letter-spacing: 0.05em;
-          text-transform: uppercase;
-          text-decoration: none;
-          white-space: nowrap;
-          transition: transform 0.2s ease;
-        }
-        .ht-wa i {
-          font-size: 0.9rem;
-        }
-        .ht-wa:hover {
-          transform: translateY(-2px);
-        }
-
-        .ht-socials {
-          display: flex;
-          gap: 6px;
-        }
-        .ht-socials a {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          width: 26px;
-          height: 26px;
+          right: 0;
+          bottom: 1px;
+          width: 9px;
+          height: 9px;
           border-radius: 50%;
-          border: 1.5px solid var(--vu-ink);
-          color: var(--vu-ink);
-          font-size: 0.7rem;
-          text-decoration: none;
-          transition: all 0.2s ease;
+          background: var(--sage);
+          border: 2px solid #fff;
+          animation: beat 2.4s ease-in-out infinite;
         }
-        .ht-socials a:hover {
-          background: var(--vu-purple);
-          border-color: var(--vu-purple);
-        }
-
-        /* ---------- Metrics (only very wide screens) ---------- */
-        .header-metrics {
-          display: none;
-        }
-        .header-metric {
+        .hd-brand__copy {
           display: flex;
-          align-items: center;
-          gap: 10px;
-          padding: 6px 14px;
-          border-radius: 999px;
-          background: #fff;
+          flex-direction: column;
+          gap: 3px;
+          min-width: 0;
+          line-height: 1;
         }
-        .header-metric span {
-          color: var(--vu-muted);
-          font-size: 0.58rem;
-          font-weight: 700;
+        .hd-brand__copy strong {
+          color: var(--forest);
+          font-family: "Fraunces", "Playfair Display", Georgia, serif;
+          font-size: 1.25rem;
+          font-weight: 600;
+          letter-spacing: 0;
+          white-space: nowrap;
+        }
+        .hd-brand__copy small {
+          color: var(--muted);
+          font-size: 0.54rem;
+          font-weight: 600;
           letter-spacing: 0.14em;
           text-transform: uppercase;
           white-space: nowrap;
         }
-        .header-metric strong {
-          color: var(--vu-ink);
-          font-family: "Anton", sans-serif;
-          font-size: 0.9rem;
-          font-weight: 400;
+
+        @keyframes beat {
+          0%,
+          100% {
+            box-shadow: 0 0 0 0 rgba(143, 178, 161, 0.55);
+          }
+          50% {
+            box-shadow: 0 0 0 7px rgba(143, 178, 161, 0);
+          }
+        }
+
+        /* ---------- NAV ---------- */
+        .hd-nav {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0;
+        }
+        .header-root :global(.hd-link) {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+          padding: 8px 12px;
+          border-radius: 999px;
+          color: var(--muted);
+          font-size: 0.68rem;
+          font-weight: 600;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          text-decoration: none;
           white-space: nowrap;
+          transition: color 0.25s, background 0.25s;
         }
-        .header-metric:first-child strong {
-          color: #62477b;
+        .header-root :global(.hd-link span) {
+          position: relative;
+        }
+        .header-root :global(.hd-link span::after) {
+          content: "";
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: -4px;
+          height: 1px;
+          background: var(--sage);
+          transform: scaleX(0);
+          transform-origin: left;
+          transition: transform 0.3s ease;
+        }
+        .header-root :global(.hd-link:hover) {
+          color: var(--forest);
+        }
+        .header-root :global(.hd-link:hover span::after) {
+          transform: scaleX(1);
+        }
+        .header-root :global(.hd-link.is-active) {
+          color: var(--forest);
+          background: var(--mist);
+        }
+        .header-root :global(.hd-link.is-active span::after) {
+          display: none;
         }
 
-        @media (min-width: 1650px) {
-          .header-brand-strip {
-            grid-template-columns: auto minmax(0, 1fr) auto auto;
+        /* ---------- CONTACT DROPDOWN ---------- */
+        .hd-drop {
+          position: relative;
+        }
+        .hd-drop__menu {
+          position: absolute;
+          top: 100%;
+          left: 50%;
+          min-width: 290px;
+          padding-top: 14px;
+          opacity: 0;
+          visibility: hidden;
+          transform: translate(-50%, 8px);
+          transition: all 0.25s ease;
+          z-index: 60;
+        }
+        .hd-drop:hover .hd-drop__menu,
+        .hd-drop:focus-within .hd-drop__menu {
+          opacity: 1;
+          visibility: visible;
+          transform: translate(-50%, 0);
+        }
+        .hd-drop__card {
+          padding: 8px;
+          border-radius: 22px;
+          background: rgba(255, 255, 255, 0.98);
+          border: 1px solid var(--line);
+          box-shadow: 0 22px 50px rgba(31, 77, 63, 0.13);
+        }
+        .header-root :global(.hd-drop__item) {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 11px 14px;
+          border-radius: 14px;
+          color: var(--text);
+          font-size: 0.82rem;
+          font-weight: 500;
+          text-decoration: none;
+          white-space: nowrap;
+          transition: background 0.2s;
+        }
+        .header-root :global(.hd-drop__item i) {
+          color: var(--moss);
+          width: 16px;
+          text-align: center;
+        }
+        .header-root :global(.hd-drop__item:hover) {
+          background: var(--mist);
+        }
+
+        /* ---------- RIGHT ---------- */
+        .hd-right {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+        }
+        .hd-translate {
+          padding: 0 8px;
+          border-radius: 999px;
+          background: #fff;
+          border: 1px solid var(--line);
+          transition: border-color 0.25s;
+        }
+        .hd-translate:hover {
+          border-color: var(--sage);
+        }
+        .hd-socials {
+          display: flex;
+          gap: 6px;
+        }
+        .hd-socials a {
+          display: grid;
+          place-items: center;
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
+          color: var(--moss);
+          font-size: 0.75rem;
+          text-decoration: none;
+          border: 1px solid var(--line);
+          background: #fff;
+          transition: all 0.25s;
+        }
+        .hd-socials a:hover {
+          color: #fff;
+          background: var(--forest);
+          border-color: var(--forest);
+        }
+        .hd-wa {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 9px 18px;
+          border-radius: 999px;
+          color: #fff;
+          font-size: 0.68rem;
+          font-weight: 600;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          text-decoration: none;
+          background: var(--forest);
+          box-shadow: 0 8px 20px rgba(31, 77, 63, 0.22);
+          transition: background 0.25s, transform 0.25s;
+        }
+        .hd-wa i {
+          font-size: 1rem;
+        }
+        .hd-wa:hover {
+          background: var(--moss);
+          transform: translateY(-1px);
+        }
+
+        /* ---------- BURGER ---------- */
+        .hd-burger {
+          display: none;
+          position: relative;
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          border: 1px solid var(--line);
+          background: #fff;
+          cursor: pointer;
+        }
+        .hd-burger i {
+          position: absolute;
+          left: 12px;
+          right: 12px;
+          height: 1.5px;
+          border-radius: 2px;
+          background: var(--forest);
+          transition: transform 0.3s, opacity 0.2s, top 0.3s;
+        }
+        .hd-burger i:nth-child(1) {
+          top: 14px;
+        }
+        .hd-burger i:nth-child(2) {
+          top: 19px;
+        }
+        .hd-burger i:nth-child(3) {
+          top: 24px;
+        }
+        .is-open .hd-burger i:nth-child(1) {
+          top: 19px;
+          transform: rotate(45deg);
+        }
+        .is-open .hd-burger i:nth-child(2) {
+          opacity: 0;
+        }
+        .is-open .hd-burger i:nth-child(3) {
+          top: 19px;
+          transform: rotate(-45deg);
+        }
+
+        /* ---------- MOBILE PANEL ---------- */
+        .hd-panel {
+          display: none;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 1440px) {
+          .hd-socials {
+            display: none;
           }
-          .header-metrics {
+        }
+        @media (max-width: 1100px) {
+          .hd-bar {
+            grid-template-columns: minmax(0, 1fr) auto;
+            border-radius: 30px;
+          }
+          .hd-nav {
+            display: none;
+          }
+          .hd-burger {
+            display: block;
+          }
+          .hd-panel {
+            display: grid;
+            grid-template-rows: 0fr;
+            margin-top: 8px;
+            transition: grid-template-rows 0.45s ease;
+          }
+          .is-open .hd-panel {
+            grid-template-rows: 1fr;
+          }
+          .hd-panel__in {
+            overflow: hidden;
+            min-height: 0;
+            border-radius: 26px;
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid transparent;
+            transition: border-color 0.3s;
+          }
+          .is-open .hd-panel__in {
+            border-color: var(--line);
+            padding: 10px;
+            box-shadow: 0 18px 44px rgba(31, 77, 63, 0.12);
+          }
+          .header-root :global(.hd-panel__link) {
             display: flex;
-            gap: 6px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            border-radius: 16px;
+            color: var(--text);
+            font-family: "Fraunces", Georgia, serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-decoration: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: background 0.2s, opacity 0.4s, transform 0.4s;
           }
-        }
-
-        /* ---------- Tablet / mobile ---------- */
-        @media (max-width: 1080px) {
-          .header-brand-strip {
-            grid-template-columns: 1fr auto;
-            row-gap: 8px;
+          .is-open :global(.hd-panel__link) {
+            opacity: 1;
+            transform: none;
+            transition-delay: calc(0.08s + var(--i) * 0.05s);
           }
-          .header-nav {
-            grid-column: 1 / -1;
-            order: 3;
-            justify-content: flex-start;
+          .header-root :global(.hd-panel__link em) {
+            font-style: normal;
+            color: var(--sage);
+          }
+          .header-root :global(.hd-panel__link:hover),
+          .header-root :global(.hd-panel__link.is-active) {
+            background: var(--mist);
+            color: var(--forest);
+          }
+          .hd-panel__foot {
+            display: flex;
+            align-items: center;
             flex-wrap: wrap;
+            gap: 10px;
+            padding: 12px 8px 6px;
           }
-          .header-right {
-            order: 2;
+          .hd-panel__foot a {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            color: var(--moss);
+            text-decoration: none;
+            border: 1px solid var(--line);
+            background: #fff;
+          }
+          .hd-panel__foot a.hd-panel__wa {
+            width: auto;
+            padding: 0 16px;
+            margin-left: auto;
+            border-radius: 999px;
+            display: inline-flex;
+            gap: 8px;
+            border: 0;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: var(--forest);
           }
         }
-
         @media (max-width: 640px) {
-          .header-brand-strip {
-            grid-template-columns: 1fr;
+          .hd-translate {
+            display: none;
           }
-          .header-right {
-            flex-wrap: wrap;
+          .hd-wa span {
+            display: none;
           }
-          .header-brand__mark {
-            width: 36px;
-            height: 36px;
-            border-radius: 12px;
+          .hd-wa {
+            padding: 10px 12px;
           }
-          .header-brand__copy h1 {
-            font-size: 1.15rem;
+          .hd-brand__copy small {
+            font-size: 0.48rem;
+            letter-spacing: 0.1em;
+          }
+          .hd-brand__copy strong {
+            font-size: 1.1rem;
+            max-width: 150px;
+          }
+          .hd-strip__in {
+            display: none;
           }
         }
 
@@ -663,24 +914,22 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           display: inline-flex;
           align-items: center;
           gap: 10px;
-          padding: 12px 20px;
+          padding: 11px 18px;
           border-radius: 999px;
-          background: #25d366;
+          background: var(--forest);
           color: #fff;
-          font-size: 0.8rem;
-          font-weight: 700;
+          font-size: 0.78rem;
+          font-weight: 600;
           text-decoration: none;
-          box-shadow: 0 10px 24px rgba(37, 211, 102, 0.45);
-          transition:
-            transform 0.2s ease,
-            box-shadow 0.2s ease;
+          box-shadow: 0 10px 26px rgba(31, 77, 63, 0.3);
+          transition: transform 0.2s, background 0.2s;
         }
         .whatsapp-float i {
-          font-size: 1.5rem;
+          font-size: 1.4rem;
         }
         .whatsapp-float:hover {
-          transform: translateY(-3px);
-          box-shadow: 0 14px 28px rgba(37, 211, 102, 0.55);
+          background: var(--moss);
+          transform: translateY(-2px);
         }
         @media (max-width: 640px) {
           .whatsapp-float {
@@ -688,6 +937,13 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           }
           .whatsapp-float span {
             display: none;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .hd-brand__beat,
+          .hd-pill b {
+            animation: none;
           }
         }
       `}</style>

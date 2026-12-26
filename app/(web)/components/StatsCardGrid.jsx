@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import impactStyles from "./ImpactCards.module.css";
 import { createPortal } from "react-dom";
 import { useInView } from "react-intersection-observer";
 
@@ -367,21 +368,44 @@ const StatsCardGrid = ({ metrics = [], images = [] }) => {
 export const ImpactCards = ({ items = [] }) => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.25 });
 
+  const images = ["/IMG4.jpg", "/village.jpg", "/IMG7.jpg"];
+  const move = event => {
+    if (event.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const card = event.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+    card.style.setProperty("--rx", ((.5 - y) * 4) + "deg");
+    card.style.setProperty("--ry", ((x - .5) * 4) + "deg");
+    card.style.setProperty("--mx", (x * 100) + "%");
+    card.style.setProperty("--my", (y * 100) + "%");
+  };
+  const reset = event => {
+    event.currentTarget.style.setProperty("--rx", "0deg");
+    event.currentTarget.style.setProperty("--ry", "0deg");
+  };
+
   return (
     <div ref={ref} className="vu-impact__grid">
       {items.map((item, index) => (
         <article
           key={index}
-          className="vu-impact__card"
+          className={`vu-impact__card ${impactStyles.card}`}
+          onPointerMove={move}
+          onPointerLeave={reset}
+          onPointerCancel={reset}
           style={{ "--i": index }}
         >
-          <h3 className="vu-impact__label">{item.label}</h3>
-          <div className="vu-impact__bottom">
-            <div className="vu-impact__value">
+          <div className={impactStyles.image} style={{ backgroundImage: `url(${images[index % images.length]})` }} aria-hidden="true" />
+          <div className={impactStyles.shade} aria-hidden="true" />
+          <div className={impactStyles.light} aria-hidden="true" />
+          <h3 className={`vu-impact__label ${impactStyles.label}`}>{item.label}</h3>
+          <div className={`vu-impact__bottom ${impactStyles.content}`}>
+            <div className={`vu-impact__value ${impactStyles.value}`}>
               <AnimatedMetric value={item.value} active={inView} />
-              <span className="vu-impact__plus">+</span>
+              <span className={`vu-impact__plus ${impactStyles.plus}`}>+</span>
             </div>
-            <p className="vu-impact__text">{item.text}</p>
+            <p className={`vu-impact__text ${impactStyles.text}`}>{item.text}</p>
           </div>
         </article>
       ))}

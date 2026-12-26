@@ -1,3 +1,5 @@
+import FounderPresentation from "./FounderPresentation";
+
 /* ---------- API data na thakle eta dekhabe ---------- */
 const defaults = {
   titleStart: "Led by service:",
@@ -54,44 +56,5 @@ export default async function FounderSection() {
       }
     : defaults;
 
-  return (
-    <section className="vu-founder" aria-labelledby="founder-title">
-      <h2 id="founder-title" className="vu-founder__title">
-        {founder.titleStart} <span>{founder.titleHighlight}</span>
-      </h2>
-
-      <div className="vu-founder__top">
-        <div className="vu-founder__photo">
-          <img src={founder.image} alt={founder.imageAlt} loading="lazy" />
-        </div>
-
-        <figure className="vu-founder__quote">
-          <span className="vu-founder__mark" aria-hidden="true">
-            &rdquo;
-          </span>
-          <blockquote>{founder.quote}</blockquote>
-          <figcaption>&mdash; {founder.attribution}</figcaption>
-        </figure>
-      </div>
-
-      {(founder.paragraphs.length > 0 || founder.accordions.length > 0) && (
-        <div className="vu-founder__bottom">
-          <div className="vu-founder__text">
-            {founder.paragraphs.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-          </div>
-
-          <div className="vu-founder__acc">
-            {founder.accordions.map((item, i) => (
-              <details key={item._id || i} open={i === 0}>
-                <summary>{item.title}</summary>
-                <p>{item.text}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      )}
-    </section>
-  );
+  return <FounderPresentation founder={founder} />;
 }

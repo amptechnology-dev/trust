@@ -1,3 +1,4 @@
+import BackgroundAudio from "./components/BackgroundAudio";
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
@@ -80,11 +81,12 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={inter.className}>
+        <BackgroundAudio />
         {/* <FirstVideo /> */}
         <Header
           data={officeData}
           links={socialData}
-          bg={bg.data?.headerImage}
+          bg={bg?.data?.headerImage}
         />
         {/* <Arrowup /> */}
         {/* <WhatsAppButton /> */}

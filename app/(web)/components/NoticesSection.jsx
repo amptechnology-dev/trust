@@ -7,6 +7,22 @@ const NEWS_PATH = "/public/activity";
 const NEWS_ROUTE = "/activity";
 const NOTICE_ROUTE = "/notices";
 
+/* ---------- DEMO DATA (shown only when the API returns nothing) ---------- */
+const DEMO_NEWS = [
+  { id: "demo-news-1", title: "Winter Relief Drive Begins Across Five Villages", date: "2026-12-03" },
+  { id: "demo-news-2", title: "Free Health Check-up Camp for Senior Citizens", date: "2026-12-01" },
+  { id: "demo-news-3", title: "Annual Cultural Evening Brings the Community Together", date: "2026-11-27" },
+  { id: "demo-news-4", title: "Tree Plantation Drive Led by Local Volunteers", date: "2026-11-20" },
+];
+const DEMO_NOTICES = [
+  { id: "demo-notice-1", type: "notice", title: "Annual General Meeting of Trustees and Members", date: "2026-12-02" },
+  { id: "demo-notice-2", type: "notice", title: "Office Closed on Account of Winter Holidays", date: "2026-11-28" },
+  { id: "demo-notification-1", type: "notification", title: "Volunteer Registration Now Open for the Winter Relief Drive", date: "2026-12-01" },
+  { id: "demo-notification-2", type: "notification", title: "Updated Guidelines for Donation Receipts and 80G Certificates", date: "2026-11-25" },
+  { id: "demo-tender-1", type: "tender", title: "Tender for Supply of Blankets and Winter Clothing", date: "2026-11-30" },
+  { id: "demo-tender-2", type: "tender", title: "Quotation Invitation for Renovation of Community Hall", date: "2026-11-22" },
+];
+
 const apiHeaders = () => ({
   "x-api-key": process.env.API_KEY,
   "office-id": process.env.OFFICE,
@@ -111,12 +127,15 @@ const tabCss = `
 
 /* ---------- COMPONENT ---------- */
 export default async function NewsAndNotices() {
-  const [newsData, noticeData] = await Promise.all([
+  const [newsData, apiNotices] = await Promise.all([
     fetchList(NEWS_PATH),
     fetchList("/public/notice"),
   ]);
 
-  const news = newsData.slice(0, 4);
+  // API te kichu na thakle demo data
+  const noticeData = apiNotices.length ? apiNotices : DEMO_NOTICES;
+
+  const news = (newsData.length ? newsData : DEMO_NEWS).slice(0, 4);
 
   // Ek API (/public/notice) theke 3 type e bhag
   const tabs = [

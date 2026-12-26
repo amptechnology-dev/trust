@@ -124,7 +124,7 @@ export default async function videosPage() {
 
   // Video thakle shob slide panel, na hole prothom slide hero ar baki panel
   const heroSlide = bannerUrl ? null : slides[0] || null;
-  const panelSlides = bannerUrl ? slides : slides.slice(1);
+  
 
   // Hero title: banner text thakle seta, na hole office name (word wise)
   const officeName = (data?.name || "").trim();
@@ -145,8 +145,8 @@ export default async function videosPage() {
             bannerUrl ? "" : " hero-frame--vu"
           }`}
         >
-          {bannerUrl ? (
-            <HeroSection data={bannerUrl} />
+          {true ? (
+  <HeroSection data={bannerUrl} slides={slides} />
           ) : (
             <div
               className="gp-hero"
@@ -179,29 +179,6 @@ export default async function videosPage() {
             </div>
           )}
         </section>
-
-        {/* Video banner thakle ba 2nd+ banner thakle, ek ek kore dynamic panel */}
-        {panelSlides.map((slide, i) => (
-          <section
-            key={i}
-            className={`vu-panel vu-panel--dynamic ${
-              i % 2 === 0 ? "vu-panel--one" : "vu-panel--two"
-            }`}
-            style={{
-              backgroundImage: `linear-gradient(180deg, rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url(${slide.image})`,
-            }}
-          >
-            {/* video hero thakle style tag ta hero te nei, tai ekhane o dilam */}
-            {i === 0 && <style dangerouslySetInnerHTML={{ __html: heroCss }} />}
-            <div className="vu-panel__text">
-              {slide.lines.map((line, j) => (
-                <span key={j} className="vu-panel__line">
-                  {line}
-                </span>
-              ))}
-            </div>
-          </section>
-        ))}
       </div>
     </main>
   );

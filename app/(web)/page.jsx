@@ -1,6 +1,7 @@
 import styles from "./page.module.css";
 import About from "./About/page";
-import Hero from "./Hero/page";
+import Hero from "./components/KindredHero";
+import WildHero from "./components/WildHero";
 import Team from "./Team/page";
 import ChairmanDesk from "./Desk/page";
 import Notifications from "./Notificatons/page";
@@ -9,7 +10,7 @@ import { GallerySmall } from "./gallery/page";
 import VideoGallery from "./videos/page";
 import Uselinks from "./components/UsefulLinks";
 import ServiceGrid from "./service/page";
-import Tender from "./Tender/page";
+
 import Ads from "./Ads/page";
 import StatsCard from "./StatsCard/page";
 import Founder from "./founder/page";
@@ -61,9 +62,9 @@ export default async function Home() {
   return (
     <main className={styles.main}>
       <div id="home"><Hero /></div>
-      <Tender />
-      <div id="founder"><Founder /></div>
+      <WildHero />
       <div id="notices"><Notice /></div>
+      <div id="founder"><Founder /></div>
       <div id="impact"><Impact /></div>
       <div id="what-we-do"><StatsCard afterStats={<WhatWeDo />} /></div>
       <StoryVideo />
