@@ -9,5 +9,6 @@ dockerfile
 docker-compose.yaml
 docker-compose.yml
 init-ssl.sh
-.env.local
-.env*.local
+deploy.sh
+.github
+.env*
