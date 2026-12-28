@@ -48,7 +48,7 @@ const heroCss = `
   transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 .gp-hero__btn:hover { transform: translateY(-2px); }
-.gp-hero__btn--solid { background: #cdbdde; border: 1.5px solid #8262a1; color: #1d1d1b; }
+.gp-hero__btn--solid { background: #ffc18c; border: 1.5px solid #b14219; color: #1d1d1b; }
 .gp-hero__btn--outline { background: transparent; border: 1.5px solid #fff; color: #fff; }
 .gp-hero__btn--outline:hover { background: #fff; color: #1d1d1b; }
 

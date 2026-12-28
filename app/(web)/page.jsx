@@ -1,3 +1,4 @@
+import HomeEntrances from "./components/HomeEntrances";
 import styles from "./page.module.css";
 import About from "./About/page";
 import Hero from "./components/KindredHero";
@@ -61,6 +62,7 @@ export default async function Home() {
 
   return (
     <main className={styles.main}>
+      <HomeEntrances />
       <div id="home"><Hero /></div>
       <WildHero />
       <div id="notices"><Notice /></div>

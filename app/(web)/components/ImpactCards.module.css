@@ -1,14 +1,14 @@
 .card.card { position:relative; isolation:isolate; overflow:hidden; background:#17212a; border:1px solid #ffffff29; animation:none; transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .5s; }
 .image { position:absolute; inset:-3%; z-index:-3; background-size:cover; background-position:center; transform:scale(1); transition:transform 1.2s cubic-bezier(.22,1,.36,1); pointer-events:none; }
 .shade { position:absolute; inset:0; z-index:-2; background:linear-gradient(180deg,rgba(12,18,27,.7) 0%,rgba(12,18,27,.28) 35%,rgba(12,18,27,.78) 70%,rgba(12,18,27,.94) 100%); pointer-events:none; }
-.light { position:absolute; inset:0; z-index:-1; background:radial-gradient(circle at var(--mx,50%) var(--my,40%),#e0d1ff24,transparent 55%); opacity:0; transition:opacity .6s; pointer-events:none; }
+.light { position:absolute; inset:0; z-index:-1; background:radial-gradient(circle at var(--mx,50%) var(--my,40%),#ffe8d424,transparent 55%); opacity:0; transition:opacity .6s; pointer-events:none; }
 .card .label { position:relative; color:#fff; text-shadow:0 1px 8px #0006; }
 .content { position:relative; }
 .card .value { color:#fff; text-shadow:0 3px 18px #0003; }
-.card .plus { color:#dfc5f3; }
-.card .text { color:#f0edf4; font-size:15px; text-shadow:0 1px 5px #0006; }
+.card .plus { color:#ffd8b6; }
+.card .text { color:#fff1e6; font-size:15px; text-shadow:0 1px 5px #0006; }
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
-  .card.card:hover { transform:perspective(1100px) translateY(-7px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); box-shadow:0 24px 45px -18px #32223d66; }
+  .card.card:hover { transform:perspective(1100px) translateY(-7px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); box-shadow:0 24px 45px -18px #40182066; }
   .card:hover .image { transform:scale(1.065); }
   .card:hover .light { opacity:1; }
 }

@@ -1,16 +1,16 @@
 .wrapper {
-  --purple: #cdbdde;
-  --purple-deep: #57416c;
-  --purple-soft: #f3eff6;
-  --ink: #1a1a1f;
-  --border: #ddd4e5;
+  --purple: #ffc18c;
+  --purple-deep: #731d31;
+  --purple-soft: #fff3e9;
+  --ink: #2a1317;
+  --border: #ffd8b7;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
   position: relative;
   padding: 36px 20px 44px;
   background:
-    radial-gradient(900px 300px at 100% 0%, rgba(103, 77, 129, 0.07), transparent 70%),
-    linear-gradient(180deg, #faf9fb 0%, #f4f2f7 100%);
+    radial-gradient(900px 300px at 100% 0%, rgba(130, 33, 54, 0.07), transparent 70%),
+    linear-gradient(180deg, #fffaf6 0%, #fff5ed 100%);
   overflow: hidden;
 }
 
@@ -46,7 +46,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #62477b;
+  color: #791e32;
 }
 
 .headTitle h2 {
@@ -79,8 +79,8 @@
   white-space: nowrap;
   transition: color 0.25s var(--ease);
 }
-.allLink:hover { color: #62477b; }
-.allLink .arrow { color: #62477b; }
+.allLink:hover { color: #791e32; }
+.allLink .arrow { color: #791e32; }
 .allLink:hover .arrow { transform: translateX(4px); }
 
 .arrow {
@@ -118,7 +118,7 @@
   transform: translateY(-3px);
   background: #fff;
   border-color: var(--purple);
-  box-shadow: 0 10px 22px -10px rgba(103, 77, 129, 0.38);
+  box-shadow: 0 10px 22px -10px rgba(130, 33, 54, 0.38);
   outline: none;
 }
 
@@ -130,7 +130,7 @@
   align-items: center;
   justify-content: center;
   padding: 8px 6px 10px;
-  background: linear-gradient(180deg, var(--purple-soft), #f9f7fa);
+  background: linear-gradient(180deg, var(--purple-soft), #fff9f4);
   border-right: 1px solid var(--border);
   transition: background 0.3s var(--ease);
 }
@@ -139,7 +139,7 @@
   font-size: 1.45rem;
   line-height: 1;
   font-weight: 800;
-  color: #62477b;
+  color: #791e32;
   transition: transform 0.3s var(--ease);
 }
 
@@ -148,7 +148,7 @@
   font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: #3a3a40;
+  color: #531826;
 }
 
 .dateBar {
@@ -163,7 +163,7 @@
 }
 
 .newsCard:hover .dateBar { width: 56px; }
-.newsCard:hover .newsDate { background: linear-gradient(180deg, #e7e1ed, #f3eff6); }
+.newsCard:hover .newsDate { background: linear-gradient(180deg, #ffe6d1, #fff3e9); }
 .newsCard:hover .newsDate b { transform: scale(1.08); }
 
 .newsBody {
@@ -196,7 +196,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #62477b;
+  color: #791e32;
 }
 .newsCard:hover .readMore .arrow { transform: translateX(5px); }
 
@@ -205,7 +205,7 @@
   right: 8px;
   bottom: -8px;
   width: 64px;
-  color: #62477b;
+  color: #791e32;
   opacity: 0.1;
   pointer-events: none;
   transition: transform 0.5s var(--ease), opacity 0.4s var(--ease);
@@ -253,8 +253,8 @@
 .tab:hover {
   transform: translateY(-2px);
   border-color: var(--purple);
-  color: #62477b;
-  box-shadow: 0 6px 12px -8px rgba(103, 77, 129, 0.5);
+  color: #791e32;
+  box-shadow: 0 6px 12px -8px rgba(130, 33, 54, 0.5);
 }
 
 .inputGeneral:checked ~ .tabList .tabGeneral,
@@ -288,7 +288,7 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
-.noticeList li { border-bottom: 1px solid #ddd4e5; }
+.noticeList li { border-bottom: 1px solid #ffd8b7; }
 .noticeList li:last-child { border-bottom: 0; }
 
 .noticeItem {
@@ -304,7 +304,7 @@
 .noticeItem:hover,
 .noticeItem:focus-visible {
   transform: translateX(5px);
-  background: linear-gradient(90deg, rgba(103, 77, 129, 0.06), transparent);
+  background: linear-gradient(90deg, rgba(130, 33, 54, 0.06), transparent);
   outline: none;
 }
 
@@ -327,7 +327,7 @@
 .noticeItem:hover .noticeDate {
   background: var(--primary);
   transform: scale(1.06);
-  box-shadow: 0 6px 12px -6px rgba(87, 65, 108, 0.7);
+  box-shadow: 0 6px 12px -6px rgba(115, 29, 49, 0.7);
 }
 
 .noticeTitle {
@@ -345,7 +345,7 @@
   padding: 18px;
   font-size: 0.85rem;
   text-align: center;
-  color: #6b6b73;
+  color: #942c27;
   background: rgba(255, 255, 255, 0.7);
   border: 1px dashed var(--border);
   list-style: none;
@@ -369,7 +369,7 @@
 .faqSection {
   position: relative;
   padding: 48px 20px 56px;
-  color: #1a1a1f;
+  color: #2a1317;
   background: #fff;
   overflow: hidden;
 }
@@ -393,9 +393,9 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #57416c;
-  background: #f3eff6;
-  border: 1px solid rgba(103, 77, 129, 0.35);
+  color: #731d31;
+  background: #fff3e9;
+  border: 1px solid rgba(130, 33, 54, 0.35);
   border-radius: 999px;
 }
 
@@ -404,9 +404,9 @@
   font-size: 1.7rem;
   line-height: 1.15;
   font-weight: 700;
-  color: #1a1a1f;
+  color: #2a1317;
 }
-.faqHeading em { font-style: normal; color: #674d81; }
+.faqHeading em { font-style: normal; color: #822136; }
 
 .faqText {
   margin: 0 0 20px;
@@ -432,32 +432,32 @@
               background 0.3s, border-color 0.3s, color 0.3s;
 }
 
-.faqBtnPrimary { background: #cdbdde; color: #1d1d1b; }
+.faqBtnPrimary { background: #ffc18c; color: #1d1d1b; }
 .faqBtnPrimary:hover {
   transform: translateY(-2px);
-  background: #cdbdde;
-  box-shadow: 0 10px 20px -8px rgba(87, 65, 108, 0.6);
+  background: #ffc18c;
+  box-shadow: 0 10px 20px -8px rgba(115, 29, 49, 0.6);
 }
 .faqBtnPrimary:hover .arrow { transform: translateX(4px); }
 
 .faqBtnGhost {
-  color: #57416c;
+  color: #731d31;
   background: #fff;
-  border: 1px solid rgba(103, 77, 129, 0.5);
+  border: 1px solid rgba(130, 33, 54, 0.5);
 }
 .faqBtnGhost:hover {
   transform: translateY(-2px);
   background: #fff;
-  border-color: #674d81;
-  box-shadow: 0 8px 16px -10px rgba(87, 65, 108, 0.5);
+  border-color: #822136;
+  box-shadow: 0 8px 16px -10px rgba(115, 29, 49, 0.5);
 }
 
 /* ---------- Accordion ---------- */
 .faqList { display: flex; flex-direction: column; gap: 10px; }
 
 .faqItem {
-  background: #f7f5f9;
-  border: 1px solid rgba(103, 77, 129, 0.22);
+  background: #fff8f1;
+  border: 1px solid rgba(130, 33, 54, 0.22);
   border-radius: 12px;
   transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
               background 0.3s, border-color 0.3s, box-shadow 0.3s;
@@ -466,14 +466,14 @@
 .faqItem:hover {
   transform: translateY(-2px);
   background: #fff;
-  border-color: rgba(103, 77, 129, 0.55);
-  box-shadow: 0 10px 22px -14px rgba(87, 65, 108, 0.5);
+  border-color: rgba(130, 33, 54, 0.55);
+  box-shadow: 0 10px 22px -14px rgba(115, 29, 49, 0.5);
 }
 
 .faqItem[open] {
   background: #fff;
-  border-color: #674d81;
-  box-shadow: 0 14px 28px -16px rgba(87, 65, 108, 0.55);
+  border-color: #822136;
+  box-shadow: 0 14px 28px -16px rgba(115, 29, 49, 0.55);
 }
 
 .faqQuestion {
@@ -486,13 +486,13 @@
   user-select: none;
 }
 .faqQuestion::-webkit-details-marker { display: none; }
-.faqQuestion:focus-visible { outline: 2px solid #674d81; outline-offset: 2px; border-radius: 12px; }
+.faqQuestion:focus-visible { outline: 2px solid #822136; outline-offset: 2px; border-radius: 12px; }
 
 .faqNum {
   flex-shrink: 0;
   font-size: 0.74rem;
   font-weight: 700;
-  color: #674d81;
+  color: #822136;
 }
 
 .faqQText {
@@ -500,11 +500,11 @@
   font-size: 0.93rem;
   font-weight: 600;
   line-height: 1.35;
-  color: #1a1a1f;
+  color: #2a1317;
   transition: color 0.25s;
 }
 .faqItem:hover .faqQText,
-.faqItem[open] .faqQText { color: #57416c; }
+.faqItem[open] .faqQText { color: #731d31; }
 
 /* plus → cross icon */
 .faqIcon {
@@ -513,8 +513,8 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #f3eff6;
-  border: 1px solid rgba(103, 77, 129, 0.4);
+  background: #fff3e9;
+  border: 1px solid rgba(130, 33, 54, 0.4);
   transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
               background 0.3s, border-color 0.3s;
 }
@@ -526,17 +526,17 @@
   left: 50%;
   width: 10px;
   height: 1.6px;
-  background: #cdbdde;
+  background: #ffc18c;
   transform: translate(-50%, -50%);
   transition: background 0.3s;
 }
 .faqIcon::after { transform: translate(-50%, -50%) rotate(90deg); }
 
-.faqItem:hover .faqIcon { border-color: #674d81; }
+.faqItem:hover .faqIcon { border-color: #822136; }
 .faqItem[open] .faqIcon {
   transform: rotate(135deg);
-  background: #cdbdde;
-  border-color: #674d81;
+  background: #ffc18c;
+  border-color: #822136;
 }
 .faqItem[open] .faqIcon::before,
 .faqItem[open] .faqIcon::after { background: #fff; }

@@ -9,7 +9,7 @@ const lightboxCss = `
 .lb-backdrop {
   position: fixed; inset: 0; z-index: 9999;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  background: rgba(38, 30, 46, 0.35);
+  background: rgba(51, 23, 28, 0.35);
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   animation: lbFade 0.25s ease;
 }
@@ -29,7 +29,7 @@ const lightboxCss = `
 .lb-toolbar {
   position: absolute; top: 16px; right: 16px;
   display: flex; align-items: center; gap: 6px; padding: 6px;
-  background: rgba(243, 241, 246, 0.92); border-radius: 999px;
+  background: rgba(255, 244, 235, 0.92); border-radius: 999px;
 }
 .lb-btn {
   min-width: 34px; height: 34px; padding: 0 10px;
@@ -37,12 +37,12 @@ const lightboxCss = `
   font-size: 1rem; font-weight: 600; color: #111; background: transparent;
   transition: background 0.2s, transform 0.2s;
 }
-.lb-btn:hover { background: #ded6e6; transform: scale(1.06); }
+.lb-btn:hover { background: #ffdbbc; transform: scale(1.06); }
 .lb-zoom { min-width: 44px; text-align: center; font-size: 0.8rem; font-weight: 600; color: #111; }
 .lb-caption {
   position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
   padding: 8px 16px; font-size: 0.85rem; color: #111;
-  background: rgba(243, 241, 246, 0.92); border-radius: 999px; white-space: nowrap;
+  background: rgba(255, 244, 235, 0.92); border-radius: 999px; white-space: nowrap;
 }
 @keyframes lbFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lbPop { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; } }

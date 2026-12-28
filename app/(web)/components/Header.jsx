@@ -4,7 +4,6 @@ import "@fortawesome/fontawesome-free/css/all.min.css";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import GoogleTranslate from "./GoogleTranslate";
 
 /* Home page-er section id-gulo (page.js-er wrapper id-r sathe mil thakte hobe) */
 const navLinks = [
@@ -254,10 +253,7 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           </nav>
 
           <div className="hd-right">
-            <div className="hd-translate">
-              <GoogleTranslate />
-            </div>
-
+            <a className="trust-donate" href="/#contact" aria-label="Donate — contact the trust"><i className="fas fa-heart" aria-hidden="true" /> DONATE</a>
             <div className="hd-socials">
               {socials.map((s) => (
                 <a
@@ -359,14 +355,14 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
 
             <style jsx>{`
         .header-root {
-          --forest: #1f4d3f;
-          --moss: #2f6b58;
-          --sage: #8fb2a1;
-          --mist: #e8f0ec;
-          --ivory: #f8f9f6;
-          --text: #2c3f38;
-          --muted: #6b7f76;
-          --line: rgba(31, 77, 63, 0.12);
+          --header-purple: #791e32;
+          --header-violet: #a4361a;
+          --header-lavender: #e37832;
+          --mist: #ffeee0;
+          --ivory: #fffaf6;
+          --text: #4d1824;
+          --muted: #714844;
+          --line: rgba(121, 30, 50, 0.12);
 
           position: sticky;
           top: 0;
@@ -378,8 +374,8 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
         .header-root.is-scrolled {
           background: linear-gradient(
             180deg,
-            rgba(248, 249, 246, 0.94),
-            rgba(248, 249, 246, 0)
+            rgba(255, 250, 246, 0.94),
+            rgba(255, 250, 246, 0)
           );
         }
         .header-inner {
@@ -414,7 +410,7 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           gap: 8px;
           padding: 4px 12px;
           border-radius: 999px;
-          color: var(--forest);
+          color: var(--header-purple);
           font-size: 0.6rem;
           font-weight: 600;
           letter-spacing: 0.16em;
@@ -426,7 +422,7 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           width: 6px;
           height: 6px;
           border-radius: 50%;
-          background: var(--moss);
+          background: var(--header-violet);
           animation: beat 2.4s ease-in-out infinite;
         }
         .hd-info {
@@ -441,10 +437,10 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           transition: color 0.2s;
         }
         .hd-info i {
-          color: var(--sage);
+          color: var(--header-lavender);
         }
         a.hd-info:hover {
-          color: var(--forest);
+          color: var(--header-purple);
         }
         .hd-address {
           max-width: 300px;
@@ -465,13 +461,13 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           border: 1px solid var(--line);
           backdrop-filter: blur(16px) saturate(130%);
           -webkit-backdrop-filter: blur(16px) saturate(130%);
-          box-shadow: 0 10px 34px rgba(31, 77, 63, 0.07);
+          box-shadow: 0 10px 34px rgba(121, 30, 50, 0.07);
           overflow: visible;
           transition: box-shadow 0.4s, background 0.4s;
         }
         .is-scrolled .hd-bar {
           background: rgba(255, 255, 255, 0.96);
-          box-shadow: 0 14px 40px rgba(31, 77, 63, 0.11);
+          box-shadow: 0 14px 40px rgba(121, 30, 50, 0.11);
         }
         .hd-progress {
           position: absolute;
@@ -480,7 +476,7 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           height: 1.5px;
           max-width: calc(100% - 64px);
           border-radius: 2px;
-          background: linear-gradient(90deg, var(--sage), var(--forest));
+          background: linear-gradient(90deg, var(--header-lavender), var(--header-purple));
           transition: width 0.15s linear;
         }
 
@@ -504,7 +500,7 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           position: absolute;
           inset: 0;
           border-radius: 50%;
-          background: linear-gradient(135deg, var(--forest), var(--sage));
+          background: linear-gradient(135deg, var(--header-purple), var(--header-lavender));
         }
         .hd-brand__logo {
           position: relative;
@@ -522,7 +518,7 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           object-fit: cover;
         }
         .hd-brand__logo span {
-          color: var(--forest);
+          color: var(--header-purple);
           font-weight: 700;
           font-size: 0.8rem;
           letter-spacing: 0.06em;
@@ -534,7 +530,7 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           width: 9px;
           height: 9px;
           border-radius: 50%;
-          background: var(--sage);
+          background: var(--header-lavender);
           border: 2px solid #fff;
           animation: beat 2.4s ease-in-out infinite;
         }
@@ -546,7 +542,7 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           line-height: 1;
         }
         .hd-brand__copy strong {
-          color: var(--forest);
+          color: var(--header-purple);
           font-family: "Fraunces", "Playfair Display", Georgia, serif;
           font-size: 1.25rem;
           font-weight: 600;
@@ -565,10 +561,10 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
         @keyframes beat {
           0%,
           100% {
-            box-shadow: 0 0 0 0 rgba(143, 178, 161, 0.55);
+            box-shadow: 0 0 0 0 rgba(227, 120, 50, 0.55);
           }
           50% {
-            box-shadow: 0 0 0 7px rgba(143, 178, 161, 0);
+            box-shadow: 0 0 0 7px rgba(227, 120, 50, 0);
           }
         }
 
@@ -604,19 +600,19 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           right: 0;
           bottom: -4px;
           height: 1px;
-          background: var(--sage);
+          background: var(--header-lavender);
           transform: scaleX(0);
           transform-origin: left;
           transition: transform 0.3s ease;
         }
         .header-root :global(.hd-link:hover) {
-          color: var(--forest);
+          color: var(--header-purple);
         }
         .header-root :global(.hd-link:hover span::after) {
           transform: scaleX(1);
         }
         .header-root :global(.hd-link.is-active) {
-          color: var(--forest);
+          color: var(--header-purple);
           background: var(--mist);
         }
         .header-root :global(.hd-link.is-active span::after) {
@@ -650,7 +646,7 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           border-radius: 22px;
           background: rgba(255, 255, 255, 0.98);
           border: 1px solid var(--line);
-          box-shadow: 0 22px 50px rgba(31, 77, 63, 0.13);
+          box-shadow: 0 22px 50px rgba(121, 30, 50, 0.13);
         }
         .header-root :global(.hd-drop__item) {
           display: flex;
@@ -666,7 +662,7 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           transition: background 0.2s;
         }
         .header-root :global(.hd-drop__item i) {
-          color: var(--moss);
+          color: var(--header-violet);
           width: 16px;
           text-align: center;
         }
@@ -680,16 +676,6 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           align-items: center;
           gap: 10px;
         }
-        .hd-translate {
-          padding: 0 8px;
-          border-radius: 999px;
-          background: #fff;
-          border: 1px solid var(--line);
-          transition: border-color 0.25s;
-        }
-        .hd-translate:hover {
-          border-color: var(--sage);
-        }
         .hd-socials {
           display: flex;
           gap: 6px;
@@ -700,7 +686,7 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           width: 32px;
           height: 32px;
           border-radius: 50%;
-          color: var(--moss);
+          color: var(--header-violet);
           font-size: 0.75rem;
           text-decoration: none;
           border: 1px solid var(--line);
@@ -709,8 +695,8 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
         }
         .hd-socials a:hover {
           color: #fff;
-          background: var(--forest);
-          border-color: var(--forest);
+          background: var(--header-purple);
+          border-color: var(--header-purple);
         }
         .hd-wa {
           display: inline-flex;
@@ -724,15 +710,15 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           letter-spacing: 0.1em;
           text-transform: uppercase;
           text-decoration: none;
-          background: var(--forest);
-          box-shadow: 0 8px 20px rgba(31, 77, 63, 0.22);
+          background: var(--header-purple);
+          box-shadow: 0 8px 20px rgba(121, 30, 50, 0.22);
           transition: background 0.25s, transform 0.25s;
         }
         .hd-wa i {
           font-size: 1rem;
         }
         .hd-wa:hover {
-          background: var(--moss);
+          background: var(--header-violet);
           transform: translateY(-1px);
         }
 
@@ -753,7 +739,7 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           right: 12px;
           height: 1.5px;
           border-radius: 2px;
-          background: var(--forest);
+          background: var(--header-purple);
           transition: transform 0.3s, opacity 0.2s, top 0.3s;
         }
         .hd-burger i:nth-child(1) {
@@ -819,7 +805,7 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           .is-open .hd-panel__in {
             border-color: var(--line);
             padding: 10px;
-            box-shadow: 0 18px 44px rgba(31, 77, 63, 0.12);
+            box-shadow: 0 18px 44px rgba(121, 30, 50, 0.12);
           }
           .header-root :global(.hd-panel__link) {
             display: flex;
@@ -843,12 +829,12 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           }
           .header-root :global(.hd-panel__link em) {
             font-style: normal;
-            color: var(--sage);
+            color: var(--header-lavender);
           }
           .header-root :global(.hd-panel__link:hover),
           .header-root :global(.hd-panel__link.is-active) {
             background: var(--mist);
-            color: var(--forest);
+            color: var(--header-purple);
           }
           .hd-panel__foot {
             display: flex;
@@ -863,7 +849,7 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
             width: 38px;
             height: 38px;
             border-radius: 50%;
-            color: var(--moss);
+            color: var(--header-violet);
             text-decoration: none;
             border: 1px solid var(--line);
             background: #fff;
@@ -879,13 +865,10 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
             color: #fff;
             font-size: 0.8rem;
             font-weight: 600;
-            background: var(--forest);
+            background: var(--header-purple);
           }
         }
         @media (max-width: 640px) {
-          .hd-translate {
-            display: none;
-          }
           .hd-wa span {
             display: none;
           }
@@ -916,19 +899,19 @@ const Header = ({ data = {}, links = {}, bg = "" }) => {
           gap: 10px;
           padding: 11px 18px;
           border-radius: 999px;
-          background: var(--forest);
+          background: var(--header-purple);
           color: #fff;
           font-size: 0.78rem;
           font-weight: 600;
           text-decoration: none;
-          box-shadow: 0 10px 26px rgba(31, 77, 63, 0.3);
+          box-shadow: 0 10px 26px rgba(121, 30, 50, 0.3);
           transition: transform 0.2s, background 0.2s;
         }
         .whatsapp-float i {
           font-size: 1.4rem;
         }
         .whatsapp-float:hover {
-          background: var(--moss);
+          background: var(--header-violet);
           transform: translateY(-2px);
         }
         @media (max-width: 640px) {

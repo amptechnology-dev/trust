@@ -15,7 +15,7 @@ export default function FounderPurpose({ items = [] }) {
   const [opened, setOpened] = useState(null);
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { entry.target.dataset.visible = "true"; observer.disconnect(); }
+      entry.target.dataset.visible = String(entry.isIntersecting);
     }, { threshold: .12 });
     observer.observe(rootRef.current);
     return () => observer.disconnect();

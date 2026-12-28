@@ -13,7 +13,7 @@ const normalizeUrl = (url) => {
 };
 
 const ServiceGridClient = ({ data = [] }) => {
-  const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.18 });
+  const { ref, inView } = useInView({ triggerOnce: false, threshold: 0 });
 
   const containerVariants = {
     hidden: {},
@@ -38,7 +38,7 @@ const ServiceGridClient = ({ data = [] }) => {
       animate={inView ? "visible" : "hidden"}
     >
       {data.map((item, index) => (
-        <motion.article key={item?._id || index} className={styles.card} variants={itemVariants} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
+        <motion.article key={item?._id || index} className={styles.card} variants={itemVariants} transition={{ duration: 1.35, ease: [0.22, 1, 0.36, 1] }}>
           <div className={styles.cardTop}>
             <div className={styles.iconWrap}>
               <span className={styles.iconBadge}>

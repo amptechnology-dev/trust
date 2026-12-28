@@ -11,12 +11,9 @@ export default function FounderPresentation({ founder }) {
   useEffect(() => {
     const root = rootRef.current;
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        root.dataset.entered = "true";
-        observer.disconnect();
-      }
+      root.dataset.entered = String(entry.isIntersecting);
     }, { threshold: .08 });
-    observer.observe(root);
+    observer.observe(root.querySelector('header'));
     return () => observer.disconnect();
   }, []);
 

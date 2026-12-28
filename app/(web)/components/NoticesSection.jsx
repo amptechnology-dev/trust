@@ -113,14 +113,14 @@ const tabCss = `
 #nt-notice:checked ~ .nt-tablist label[for="nt-notice"],
 #nt-notification:checked ~ .nt-tablist label[for="nt-notification"],
 #nt-tender:checked ~ .nt-tablist label[for="nt-tender"] {
-  background: #cdbdde;
-  border-color: rgba(103, 77, 128, 0.45);
-  box-shadow: 0 10px 18px -12px rgba(103, 77, 128, 0.8);
+  background: #ffc18c;
+  border-color: rgba(130, 33, 54, 0.45);
+  box-shadow: 0 10px 18px -12px rgba(130, 33, 54, 0.8);
 }
 #nt-notice:focus-visible ~ .nt-tablist label[for="nt-notice"],
 #nt-notification:focus-visible ~ .nt-tablist label[for="nt-notification"],
 #nt-tender:focus-visible ~ .nt-tablist label[for="nt-tender"] {
-  outline: 2px solid #674d80;
+  outline: 2px solid #822136;
   outline-offset: 2px;
 }
 `;

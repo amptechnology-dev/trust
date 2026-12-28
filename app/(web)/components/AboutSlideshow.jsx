@@ -24,7 +24,7 @@ export default function AboutSlideshow({ about }) {
     }
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      if (visible) root.dataset.entered = "true";
+      root.dataset.entered = String(visible);
       sync();
     }, { threshold: .12 });
     observer.observe(root);

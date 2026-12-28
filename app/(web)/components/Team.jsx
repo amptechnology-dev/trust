@@ -10,8 +10,8 @@ const TeamSection = ({ data = [] }) => {
   const members = Array.isArray(data) ? data : [];
 
   const { ref, inView } = useInView({
-    triggerOnce: true,
-    threshold: 0.18,
+    triggerOnce: false,
+    threshold: 0,
   });
 
   const normalizeAvatarSrc = (src) => {
@@ -72,7 +72,7 @@ const TeamSection = ({ data = [] }) => {
               ? { opacity: 1, y: 0 }
               : { opacity: 0, y: 18 }
           }
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 1.35 }}
         >
           <span className="team-kicker">
             Our People
@@ -109,7 +109,7 @@ const TeamSection = ({ data = [] }) => {
                       }
                 }
                 transition={{
-                  duration: 0.55,
+                  duration: 1.35,
                   delay: Math.min(
                     index * 0.08,
                     0.34

@@ -22,13 +22,13 @@
 .introMedia {}
 .imageWrapSmall { border-radius:8px; overflow:hidden; box-shadow:0 10px 30px rgba(12,20,30,0.06); }
 .imageSmall { display:block; width:100%; height:auto; }
-.placeholderSmall { height:220px; display:flex; align-items:center; justify-content:center; background:#eef6f4; color:#556; }
+.placeholderSmall { height:220px; display:flex; align-items:center; justify-content:center; background:#eef6f4; color:#7b1f34; }
 .videoCardSmall { background:#f6f9f8; padding:18px; border-radius:8px; display:flex; align-items:center; justify-content:center; }
 
 .featuresRow { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:36px 0; }
 .featureCard { background:#fff; border-radius:12px; padding:22px; box-shadow:0 14px 40px rgba(11,58,46,0.06); transition:box-shadow .22s ease, transform .18s ease; }
 .featureCard h3 { margin:0 0 8px; color:#0b3a2e; font-size:18px; }
-.featureCard p { color:#335; line-height:1.6; margin:0; }
+.featureCard p { color:#5d1929; line-height:1.6; margin:0; }
 
 .timeline { margin:32px 0 48px; }
 .sectionHeading { font-size:20px; margin-bottom:12px; }
@@ -61,10 +61,10 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: 28px;
   align-items: stretch;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 242, 247, 0.98) 100%);
-  border: 1px solid rgba(72, 54, 90, 0.12);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 245, 237, 0.98) 100%);
+  border: 1px solid rgba(97, 26, 43, 0.12);
   border-radius: 28px;
-  box-shadow: 0 24px 60px rgba(58, 44, 73, 0.12);
+  box-shadow: 0 24px 60px rgba(80, 24, 37, 0.12);
   overflow: hidden;
   margin: 96px 0 84px;
   padding: 24px;
@@ -81,8 +81,8 @@
   min-height: 100%;
   border-radius: 24px;
   overflow: hidden;
-  background: #f4f2f7;
-  box-shadow: inset 0 0 0 1px rgba(72, 54, 90, 0.08);
+  background: #fff5ed;
+  box-shadow: inset 0 0 0 1px rgba(97, 26, 43, 0.08);
 }
 
 .mediaImageWrap {
@@ -109,7 +109,7 @@
   overflow: hidden;
   background: #000;
   border: 6px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 20px 40px rgba(58, 44, 73, 0.24);
+  box-shadow: 0 20px 40px rgba(80, 24, 37, 0.24);
 }
 
 .videoLabel {
@@ -120,7 +120,7 @@
   padding: 6px 10px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.9);
-  color: #3b2c49;
+  color: #501825;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -151,8 +151,8 @@
   width: fit-content;
   padding: 7px 12px;
   border-radius: 999px;
-  background: #e9e3ee;
-  color: #3b2c49;
+  background: #ffe8d5;
+  color: #501825;
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -165,7 +165,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #cdbdde;
+  background: #ffc18c;
 }
 
 .sidebar {
@@ -185,7 +185,7 @@
 
 .kicker {
   margin: 0;
-  color: #4c395f;
+  color: #661b2d;
   font-size: 0.92rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -194,7 +194,7 @@
 
 .text {
   margin: 0;
-  color: #3b2c49;
+  color: #501825;
   font-size: clamp(1.8rem, 3vw, 2.7rem);
   line-height: 1.1;
   font-weight: 800;
@@ -202,7 +202,7 @@
 
 .description {
   margin: 0;
-  color: #392d46;
+  color: #4e1825;
   font-size: 1rem;
   line-height: 1.9;
   text-align: justify;
@@ -213,13 +213,13 @@
   display: inline-flex;
   align-items: center;
   margin-left: 8px;
-  color: #5e4675;
+  color: #7b1f34;
   font-weight: 700;
   text-decoration: none;
 }
 
 .readMoreLink:hover {
-  color: #3b2c49;
+  color: #501825;
   text-decoration: underline;
 }
 
@@ -233,9 +233,9 @@
 .featureChip {
   padding: 8px 12px;
   border-radius: 999px;
-  background: #f4f2f7;
-  border: 1px solid rgba(72, 54, 90, 0.14);
-  color: #41324f;
+  background: #fff5ed;
+  border: 1px solid rgba(97, 26, 43, 0.14);
+  color: #581828;
   font-size: 0.86rem;
   font-weight: 700;
 }

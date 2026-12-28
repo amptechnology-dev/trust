@@ -229,8 +229,8 @@ export default function Footer({ data = {}, links = {}, bg = "" }) {
       id="footer"
       style={{
         backgroundImage: backgroundSrc
-          ? `linear-gradient(180deg, rgba(231, 225, 237, 0.96) 0%, rgba(218, 209, 227, 0.98) 100%), url(${backgroundSrc})`
-          : "linear-gradient(180deg, #e9e3ee 0%, #dcd3e4 100%)",
+          ? `linear-gradient(180deg, rgba(255, 230, 209, 0.96) 0%, rgba(255, 213, 176, 0.98) 100%), url(${backgroundSrc})`
+          : "linear-gradient(180deg, #ffe8d5 0%, #ffd7b5 100%)",
       }}
     >
       <div className="container position-relative">
@@ -240,6 +240,7 @@ export default function Footer({ data = {}, links = {}, bg = "" }) {
             <h3 className="footer-logo">{name}</h3>
             <p>{motive}</p>
 
+            <a className="trust-donate" href="/#contact" aria-label="Donate — contact the trust"><i className="fas fa-heart" aria-hidden="true" /> DONATE</a>
             {socials.length > 0 && (
               <div className="footer-social">
                 {socials.map((s) => (
@@ -339,7 +340,7 @@ export default function Footer({ data = {}, links = {}, bg = "" }) {
           background-repeat: no-repeat;
           background-position: center;
           background-size: cover;
-          --accent: #674d80;
+          --accent: #822136;
           --soft: rgba(255, 255, 255, 0.55);
           --line: rgba(17, 17, 17, 0.12);
           --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -411,7 +412,7 @@ export default function Footer({ data = {}, links = {}, bg = "" }) {
           font-size: 0.8rem;
           color: #111;
           background: var(--soft);
-          border: 1px solid rgba(103, 77, 128, 0.4);
+          border: 1px solid rgba(130, 33, 54, 0.4);
           border-radius: 50%;
           transition: transform 0.3s var(--ease), background 0.3s, color 0.3s, box-shadow 0.3s;
         }
@@ -419,7 +420,7 @@ export default function Footer({ data = {}, links = {}, bg = "" }) {
           transform: translateY(-3px);
           background: #fff;
           color: var(--accent);
-          box-shadow: 0 8px 14px -8px rgba(103, 77, 128, 0.8);
+          box-shadow: 0 8px 14px -8px rgba(130, 33, 54, 0.8);
         }
 
         /* ---------- Links (two columns to keep the footer short) ---------- */
@@ -501,14 +502,14 @@ export default function Footer({ data = {}, links = {}, bg = "" }) {
           color: #111;
           text-decoration: none;
           background: var(--soft);
-          border: 1px solid rgba(103, 77, 128, 0.45);
+          border: 1px solid rgba(130, 33, 54, 0.45);
           border-radius: 999px;
           transition: transform 0.3s var(--ease), background 0.3s, box-shadow 0.3s;
         }
         .wa-btn:hover {
           transform: translateY(-2px);
           background: #fff;
-          box-shadow: 0 10px 18px -12px rgba(103, 77, 128, 0.9);
+          box-shadow: 0 10px 18px -12px rgba(130, 33, 54, 0.9);
         }
 
         /* ---------- Mails (hexagon icons) ---------- */
@@ -600,7 +601,7 @@ export default function Footer({ data = {}, links = {}, bg = "" }) {
           right: 0;
           bottom: 0;
           height: 160px;
-          background: linear-gradient(to top, rgba(205, 189, 222, 0.7), rgba(205, 189, 222, 0));
+          background: linear-gradient(to top, rgba(255, 193, 140, 0.7), rgba(255, 193, 140, 0));
           pointer-events: none;
           z-index: 0;
         }

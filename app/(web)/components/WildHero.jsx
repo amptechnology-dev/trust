@@ -70,12 +70,12 @@ export default function WildHero() {
       <span className="wild-line" aria-hidden="true" />
     </span><span aria-hidden="true">UST</span></h2>
     <style jsx>{`
-      .wild { --fs:min(19.6vh,11vw); position:relative; height:calc(1.81em + 96px); width:100%; margin:0; border:0; border-radius:0; overflow:hidden; background:rgba(56,36,81,.18); color:#382451; box-shadow:inset 0 1px 0 #ffffff40; font-family:'Inter',system-ui,sans-serif; font-size:var(--fs); isolation:isolate; }
+      .wild { --fs:min(19.6vh,11vw); position:relative; height:calc(1.81em + 96px); width:100%; margin:0; border:0; border-radius:0; overflow:hidden; background:rgba(96, 21, 39,.18); color:#601527; box-shadow:inset 0 1px 0 #ffffff40; font-family:'Inter',system-ui,sans-serif; font-size:var(--fs); isolation:isolate; }
       .wild * { box-sizing:border-box; }
-      .wild-paper { position:absolute; inset:0; background:radial-gradient(ellipse at 80% 10%,#8c62a826,transparent 58%),radial-gradient(ellipse at 10% 100%,#b875591a,transparent 55%); opacity:0; pointer-events:none; }
+      .wild-paper { position:absolute; inset:0; background:radial-gradient(ellipse at 80% 10%,#cd500d26,transparent 58%),radial-gradient(ellipse at 10% 100%,#b875591a,transparent 55%); opacity:0; pointer-events:none; }
       .wild-paper svg { width:100%; height:100%; opacity:.12; }
-      .wild-word { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); display:flex; align-items:center; gap:.026em; margin:0; font:800 1em/.8 'Inter',system-ui,sans-serif; letter-spacing:-.045em; text-shadow:0 4px 18px #140a292e; }
-      .wild-pill { position:relative; display:block; flex-shrink:0; width:.012em; height:1.81em; border-radius:999px; overflow:hidden; background:#d8d3cf; box-shadow:0 14px 32px #160c313d; clip-path:inset(50% 0); letter-spacing:normal; }
+      .wild-word { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); display:flex; align-items:center; gap:.026em; margin:0; font:800 1em/.8 'Inter',system-ui,sans-serif; letter-spacing:-.045em; text-shadow:0 4px 18px #2811152e; }
+      .wild-pill { position:relative; display:block; flex-shrink:0; width:.012em; height:1.81em; border-radius:999px; overflow:hidden; background:#d8d3cf; box-shadow:0 14px 32px #2c14183d; clip-path:inset(50% 0); letter-spacing:normal; }
       .wild-pill::after { content:""; position:absolute; inset:0; border:2px solid #ffffff55; border-radius:inherit; pointer-events:none; }
       .wild-image { position:absolute; left:50%; top:0; transform:translateX(-50%); width:4.2em; min-width:100%; height:100%; max-width:none; background-size:cover; background-position:center top; background-repeat:no-repeat; }
       .wild-line { position:absolute; inset:0; background:#ead7bc; }
