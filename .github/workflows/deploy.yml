@@ -39,8 +39,9 @@ jobs:
           tags: |
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
+          # Browser calls go through our own domain so the auth cookie is first-party
           build-args: |
-            NEXT_PUBLIC_BACKLINK=${{ secrets.NEXT_PUBLIC_BACKLINK }}
+            NEXT_PUBLIC_BACKLINK=https://drkkcmt.com/backend-api
             NEXT_PUBLIC_BACKPUBLIC=${{ secrets.NEXT_PUBLIC_BACKPUBLIC }}
             BACKLINK=${{ secrets.NEXT_PUBLIC_BACKLINK }}
             BACKPUBLIC=${{ secrets.NEXT_PUBLIC_BACKPUBLIC }}

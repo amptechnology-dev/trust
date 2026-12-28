@@ -8,6 +8,7 @@ WWW_DOMAIN="www.drkkcmt.com"
 EMAIL="devs.amptechnology@gmail.com"
 CONTAINER="trust-app"
 APP_PORT="3021"
+API_HOST="officebackend.amptechnology.in"
 BACKEND_DIR="/root/amp_portal_backend"
 CERT_PATH="$BACKEND_DIR/certbot/conf/live/$DOMAIN/fullchain.pem"
 NGINX_CONF="$BACKEND_DIR/nginx/conf.d/$DOMAIN.conf"
@@ -95,6 +96,20 @@ server {
     ssl_certificate /etc/letsencrypt/live/$DOMAIN/fullchain.pem;
     ssl_certificate_key /etc/letsencrypt/live/$DOMAIN/privkey.pem;
     ssl_protocols TLSv1.2 TLSv1.3;
+
+    client_max_body_size 50m;
+
+    location /backend-api/ {
+        proxy_pass https://$API_HOST/api/;
+        proxy_http_version 1.1;
+        proxy_ssl_server_name on;
+        proxy_set_header Host $API_HOST;
+        proxy_set_header X-Real-IP \$remote_addr;
+        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto \$scheme;
+        proxy_cookie_domain ~\.?amptechnology\.in\$ $DOMAIN;
+        proxy_cookie_path /api /backend-api;
+    }
 
     location / {
         proxy_pass http://$CONTAINER:$APP_PORT;
