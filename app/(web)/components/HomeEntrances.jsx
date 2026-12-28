@@ -26,11 +26,17 @@ export default function HomeEntrances() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const targets = new Map();
     const running = new Map();
+    let heroWasAway = false;
     const hero = document.querySelector(".trust-hero");
     const observer = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
         if (target === hero) {
-          hero.classList.toggle("hero-away", !isIntersecting);
+          if (!isIntersecting) {
+            heroWasAway = true;
+            hero.classList.remove("hero-return");
+          } else if (heroWasAway) {
+            hero.classList.add("hero-return");
+          }
           continue;
         }
         if (!isIntersecting) {
@@ -71,7 +77,7 @@ export default function HomeEntrances() {
     reduced.addEventListener("change", finish);
     return () => {
       observer.disconnect();
-      hero?.classList.remove("hero-away");
+      hero?.classList.remove("hero-return");
       reduced.removeEventListener("change", finish);
       finish();
     };

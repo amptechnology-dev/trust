@@ -56,15 +56,21 @@ export default function FounderBooks() {
       paint();
       frame = requestAnimationFrame(tick);
     }
+    let nearby = false;
     function restart() {
       cancelAnimationFrame(frame); last = null; speed = 0;
       measure(); paint();
-      if (!reduced.matches && !document.hidden) frame = requestAnimationFrame(tick);
+      if (nearby && !reduced.matches && !document.hidden) frame = requestAnimationFrame(tick);
     }
     function over(event) { if (event.pointerType === "mouse" && event.target.closest("button")) hovered = true; }
     function out(event) { hovered = event.pointerType === "mouse" && Boolean(event.relatedTarget instanceof Element && event.relatedTarget.closest("button") && viewport.contains(event.relatedTarget)); }
     function scroll() { if (reduced.matches) paint(); }
     const resize = new ResizeObserver(restart);
+    const visibility = new IntersectionObserver(([entry]) => {
+      nearby = entry.isIntersecting;
+      restart();
+    }, { rootMargin: "160px" });
+    visibility.observe(viewport);
     resize.observe(viewport);
     restart();
     viewport.addEventListener("pointerover", over);
@@ -73,7 +79,7 @@ export default function FounderBooks() {
     reduced.addEventListener("change", restart);
     document.addEventListener("visibilitychange", restart);
     return () => {
-      cancelAnimationFrame(frame); resize.disconnect();
+      cancelAnimationFrame(frame); resize.disconnect(); visibility.disconnect();
       viewport.removeEventListener("pointerover", over); viewport.removeEventListener("pointerout", out);
       viewport.removeEventListener("scroll", scroll); reduced.removeEventListener("change", restart);
       document.removeEventListener("visibilitychange", restart);

@@ -4327,9 +4327,11 @@ body:has(#home > .trust-hero) .header-root .hd-strip .hd-info i {
 .trust-hero .trust-actions a {
   padding: 16px 26px;
   border-radius: 40px;
+  font-family: Inter, system-ui, sans-serif;
+  font-weight: 600;
   font-size: 14px;
   line-height: 1.3;
-  letter-spacing: .05em;
+  letter-spacing: .1em;
   text-decoration: none;
   transition: transform .2s, background .2s;
 }
@@ -4357,22 +4359,16 @@ body:has(#home > .trust-hero) .header-root .hd-strip .hd-info i {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  body:has(#home > .trust-hero) .header-inner {
-    animation: trust-drop 1.25s ease-out backwards;
-  }
-  .trust-hero h1 {
+  .trust-hero.hero-return h1 {
     animation: trust-unveil 1.7s cubic-bezier(.2,.75,.25,1) backwards;
   }
-  .trust-hero p, .trust-actions a, .trust-hero small {
+  .trust-hero.hero-return :is(p, .trust-actions a, small) {
     animation: trust-arrive 1.45s cubic-bezier(.2,.75,.25,1) .22s backwards;
   }
-  .trust-actions a:first-child { animation-delay: .36s; }
-  .trust-actions a:last-child { animation-delay: .46s; }
-  .trust-hero small { animation-delay: .56s; }
-  .trust-hero:focus-within *, .trust-hero.hero-away * { animation: none; }
-}
-@keyframes trust-drop {
-  from { opacity: 0; translate: 0 -16px; }
+  .trust-hero.hero-return .trust-actions a:first-child { animation-delay: .36s; }
+  .trust-hero.hero-return .trust-actions a:last-child { animation-delay: .46s; }
+  .trust-hero.hero-return small { animation-delay: .56s; }
+  .trust-hero.hero-return:focus-within * { animation: none; }
 }
 @keyframes trust-unveil {
   from { opacity: 0; clip-path: inset(0 0 100%); translate: 0 22px; }
@@ -4380,4 +4376,38 @@ body:has(#home > .trust-hero) .header-root .hd-strip .hd-info i {
 }
 @keyframes trust-arrive {
   from { opacity: 0; translate: 0 18px; }
+}
+
+/* Keep both loading stages centered as the document gains a scrollbar. */
+.trust-loader {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 100vw;
+  grid-template-columns: 160px;
+  z-index: 100000;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 20px;
+  color: #fff5e9;
+  background: #591528;
+  transition: opacity .42s ease;
+}
+.trust-loader strong { font: bold clamp(46px, 6vw, 74px)/1 Georgia, serif; letter-spacing: -.045em; }
+.trust-loader span { width: 132px; height: 3px; border-radius: 4px; overflow: hidden; background: #fff3; }
+.trust-loader span::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: #ffab65;
+  animation: trust-loading 1.25s ease-in-out infinite alternate;
+}
+@keyframes trust-loading { from { opacity: .45; } to { opacity: 1; } }
+.trust-loader[data-leaving="true"] { opacity: 0; pointer-events: none; }
+body:has(.trust-loader[data-leaving="false"]) .trust-hero::after {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .trust-loader { transition: none; }
+  .trust-loader span::before { animation: none; }
 }

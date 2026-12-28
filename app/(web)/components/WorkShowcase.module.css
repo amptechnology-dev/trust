@@ -8,15 +8,16 @@
 .panel[data-dragging="true"] { user-select:none; }
 .left { background:#fff0e4; padding:42px clamp(24px,3vw,48px); display:flex; flex-direction:column; min-width:0; }
 .titles { display:flex; flex-direction:column; align-items:stretch; margin:auto 0; gap:8px; }
-.titles button { padding:17px 0; border:0; border-bottom:1px solid #942c2724; background:none; text-align:left; color:#ce581e; font-family:inherit; font-size:clamp(21px,2.45vw,35px); font-weight:500; line-height:1.2; letter-spacing:-.035em; cursor:pointer; transition:color .3s,translate .4s; overflow-wrap:anywhere; }
-.titles button.selected { color:#671b2d; }
+.titles button { padding:17px 0; border:0; border-bottom:1px solid #942c2724; background:none; text-align:left; color:#993811; font-family:Inter,system-ui,sans-serif; font-size:clamp(21px,2.45vw,35px); font-weight:600; line-height:1.25; letter-spacing:-.015em; cursor:pointer; transition:color .3s,translate .4s; overflow-wrap:anywhere; }
+.titles button.selected { color:#571122; font-weight:700; }
 .titles button:hover { color:#671b2d; translate:4px 0; }
 .dragHint { margin:32px 0 0; font-size:11px; color:#bd4b1b; }
 .right { background:#fff; min-width:0; padding:42px clamp(24px,4vw,64px); }
 .context h3 { margin:0 0 18px; font:400 clamp(26px,3vw,42px)/1.16 Georgia,serif; color:#501825; }
 .description { margin:0; font-size:16px; line-height:1.8; color:#8e282d; overflow-wrap:anywhere; }
 .illustration { width:100%; max-height:290px; display:block; margin:24px auto 12px; }
-.more { color:#7f1f36; font-size:13px; font-weight:600; text-decoration:none; border-bottom:1px solid #ef904b; padding-bottom:5px; }
+.context .more { display:inline-block; padding:12px 22px; border-radius:24px; background:#781e33; color:#fff; font-size:16px; line-height:1.4; font-weight:700; text-decoration:none; }
+.context .more:hover, .context .more:focus-visible { background:#9b350e; color:#fff; }
 .divider { position:absolute; top:0; bottom:0; left:var(--split); width:28px; transform:translateX(-50%); cursor:col-resize; touch-action:none; z-index:3; }
 .divider::before { content:""; position:absolute; top:0; bottom:0; left:13px; width:2px; background:#e57834; }
 .handle { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:46px; height:62px; display:grid; place-items:center; border-radius:999px; background:#fff; border:1px solid #f19754; box-shadow:0 5px 20px #58182820; transition:background .3s; }

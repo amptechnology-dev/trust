@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import HeroLoader from "./components/HeroLoader";
 import HomeEntrances from "./components/HomeEntrances";
 import styles from "./page.module.css";
 import About from "./About/page";
@@ -57,11 +59,16 @@ async function getData() {
   }
 }
 
-export default async function Home() {
+async function Links() {
   const usefulinks = await getData();
+  return <Uselinks data={usefulinks?.data} />;
+}
+
+export default function Home() {
 
   return (
     <main className={styles.main}>
+      <HeroLoader />
       <HomeEntrances />
       <div id="home"><Hero /></div>
       <WildHero />
@@ -76,7 +83,7 @@ export default async function Home() {
       <div id="services"><ServiceGrid /></div>
       <div id="team"><Team /></div>
       <div id="videos"><VideoGallery /></div>
-      <div id="links"><Uselinks data={usefulinks?.data} /></div>
+      <div id="links"><Suspense fallback={null}><Links /></Suspense></div>
     </main>
   );
 }

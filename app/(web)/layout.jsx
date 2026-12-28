@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import Loading from "./loading";
 import BackgroundAudio from "./components/BackgroundAudio";
 import { Poppins } from "next/font/google";
 import "./globals.css";
@@ -17,6 +19,7 @@ export const metadata = {
 async function getData() {
   try {
     const officeData = await fetch(`${process.env.BACKLINK}/public/officeData`, {
+      signal: AbortSignal.timeout(5000),
       headers: {
         "x-api-key": process.env.API_KEY,
         "office-id": process.env.OFFICE,
@@ -40,6 +43,7 @@ async function getData() {
 async function getLinks() {
   try {
     const links = await fetch(`${process.env.BACKLINK}/public/social`, {
+      signal: AbortSignal.timeout(5000),
       headers: {
         "x-api-key": process.env.API_KEY,
         "office-id": process.env.OFFICE,
@@ -71,31 +75,26 @@ async function getBg() {
   }
 }
 
-export default async function RootLayout({ children }) {
-  const data = await getData();
-  const officeData = data?.data;
-  const getSocial = await getLinks();
-  const socialData = getSocial?.data[0];
-  const bg = await getBg();
+async function SiteFrame({ children }) {
+  const [office, social, bg] = await Promise.all([getData(), getLinks(), getBg()]);
+  const shared = { data: office?.data, links: social?.data?.[0] };
+  return (
+    <>
+      <BackgroundAudio />
+      <Header {...shared} bg={bg?.data?.headerImage} />
+      {children}
+      <Footer {...shared} bg={bg?.data?.footerImage} />
+    </>
+  );
+}
 
+export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={inter.className}>
-        <BackgroundAudio />
-        {/* <FirstVideo /> */}
-        <Header
-          data={officeData}
-          links={socialData}
-          bg={bg?.data?.headerImage}
-        />
-        {/* <Arrowup /> */}
-        {/* <WhatsAppButton /> */}
-        {children}
-        <Footer
-          data={officeData}
-          links={socialData}
-          bg={bg.data?.footerImage}
-        />
+        <Suspense fallback={<Loading />}>
+          <SiteFrame>{children}</SiteFrame>
+        </Suspense>
       </body>
     </html>
   );
