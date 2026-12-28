@@ -1,14 +1,21 @@
 services:
   app:
-    build: .
     container_name: trust-app
-    restart: unless-stopped
+    image: ghcr.io/amptechnology-dev/trust:latest
     env_file:
       - .env
+    environment:
+      - TZ=Asia/Kolkata
     expose:
       - "3021"
     networks:
       - app-network
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
 
 networks:
   app-network:
